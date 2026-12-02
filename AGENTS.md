@@ -90,3 +90,77 @@
 - Check every external API against the docs for the exact version in Cargo.lock. Never invent an API.
   If reality differs from the prompt, stop and write docs/adr/NNNN-title.md with the options and a
   recommendation.
+
+# Iceblink Studio rules (in addition to the root AGENTS.md)
+
+## What Studio is
+- A view over Iceblink, served by the iceblink binary. Not a separate service, not a BI tool.
+- Read-only. The only writes it may cause: running the user's SQL (which is itself read-only) and
+  saving that user's own notebooks under _iceblink/notebooks/.
+- Every API request runs as the signed-in principal, through the same policy path as psql.
+  Studio never sees rows the user couldn't see from psql.
+- No outside network requests from the browser: no CDNs, web fonts, analytics or telemetry.
+  Studio must work on an air-gapped network.
+
+## Design fidelity
+- The Iceblink boards in studio/design/boards/ are the spec for layout, spacing and copy.
+- Use tokens only. No raw colours, font sizes or spacing values in component styles.
+- Every view designs four states: loading (skeletons, not spinners), empty, error and ready.
+- Numbers use tabular figures. Copy is sentence case, plain words, no exclamation marks.
+
+## Keep it simple
+- The stack follows ADR S1 (expected: React, TypeScript, Vite). Few dependencies; each new one is
+  justified in the PR (why, size, licence, maintenance).
+- Server state through one data-fetching library; local state with useState or useReducer.
+  No global state store.
+- Styling with CSS Modules plus tokens as CSS custom properties. No CSS framework.
+- Charts are hand-written SVG components (bars, lines, histograms, the file map). No chart library.
+
+## TypeScript
+- strict, noUncheckedIndexedAccess and exactOptionalPropertyTypes on.
+- No any. No non-null assertion (!) without a comment saying why it's safe.
+- API types are generated from the Rust structs and never copied by hand.
+- Model async state as discriminated unions, never as several booleans.
+
+## Components
+- One component per file, 200 lines or fewer, with its CSS Module and test beside it.
+- Presentational components are pure: props in, markup out, no fetching.
+  Screens compose them; hooks (useSomething) fetch.
+- Name components for what they show (SnapshotWaterline, FileMap, ReceiptPanel), not how.
+
+## Accessibility (WCAG 2.2 AA)
+- Semantic HTML first; ARIA only when no element fits.
+- Everything works with the keyboard, with a visible focus ring from the tokens.
+- Every graphic (file map, waterline, chart) has a text alternative: a one-line summary plus a
+  "show as table" toggle.
+- Colour never carries meaning alone: chips and states always have text.
+- Respect prefers-reduced-motion.
+
+## Security
+- Never use dangerouslySetInnerHTML, eval or new Function. Render all data, including column and
+  table names, as text.
+- Works under a strict Content-Security-Policy: no inline scripts, no unsafe-eval.
+- No credentials or query results in localStorage or sessionStorage. The session lives in an
+  HttpOnly cookie the page can't read.
+- Build URLs with the URL API and encodeURIComponent. External links get rel="noopener noreferrer".
+- No third-party scripts, ever.
+
+## Data correctness
+- bigint and decimal values arrive as strings. Never convert them to JavaScript numbers for display.
+- Format numbers and dates with Intl, in the browser's locale. Timestamps show the offset on hover.
+- Truncation is always visible: "showing 1,000 of 4,120,844 rows", never a silent cut.
+
+## Performance budgets
+- Initial JavaScript 200 KB gzip or less. The SQL editor loads lazily on its route.
+- Lists and tables over 100 rows are virtualised.
+- The file map draws 5,000 cells in under 50 ms on a 2020 laptop.
+
+## Testing
+- Component tests query by role and label, the way users see the page, not by test IDs.
+- Browser tests (Playwright) cover each screen against fixtures, with an axe accessibility check
+  on every screen and approved visual snapshots.
+- Every bug fix lands with the test that would have caught it.
+
+## Working loop
+- Run make studio-check before saying done, and paste the output.
+- PRs that change UI include before and after screenshots.

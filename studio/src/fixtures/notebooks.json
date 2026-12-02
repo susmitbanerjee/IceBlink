@@ -1,0 +1,19 @@
+{
+  "notebooks": [
+    {
+      "id": "weekly-revenue",
+      "title": "Weekly revenue",
+      "updatedAt": "2026-11-18T14:08:02+05:30"
+    },
+    {
+      "id": "support-queue-health",
+      "title": "Support queue health",
+      "updatedAt": "2026-11-17T18:22:40+05:30"
+    },
+    {
+      "id": "vendor-spend-fy27",
+      "title": "Vendor spend FY27",
+      "updatedAt": "2026-11-12T09:14:05+05:30"
+    }
+  ]
+}

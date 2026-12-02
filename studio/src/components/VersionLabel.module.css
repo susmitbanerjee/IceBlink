@@ -1,0 +1,15 @@
+.label {
+  color: var(--color-fg-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-tag);
+  text-transform: uppercase;
+}
+
+.skeleton {
+  display: inline-block;
+  inline-size: calc(var(--space-40) * 3);
+  block-size: var(--space-10);
+  border-radius: var(--radius);
+  background: var(--color-hover);
+}

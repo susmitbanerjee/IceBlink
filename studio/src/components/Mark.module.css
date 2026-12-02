@@ -1,0 +1,33 @@
+.mark {
+  flex: none;
+  --mark-accent: var(--color-accent);
+  --mark-slab: var(--color-ink);
+}
+
+.default {
+  inline-size: var(--size-mark);
+  block-size: var(--size-mark);
+}
+
+.large {
+  inline-size: var(--size-mark-large);
+  block-size: var(--size-mark-large);
+}
+
+.dark {
+  --mark-accent: var(--color-accent-on-ink);
+  --mark-slab: var(--color-on-ink);
+}
+
+.crescent {
+  fill: var(--mark-accent);
+}
+
+.slab {
+  fill: var(--mark-slab);
+}
+
+.reflection {
+  fill: var(--mark-accent);
+  fill-opacity: 0.35;
+}

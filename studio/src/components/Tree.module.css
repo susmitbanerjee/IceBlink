@@ -1,0 +1,94 @@
+.tree,
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--border-width);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group {
+  margin-block-start: var(--border-width);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  block-size: var(--size-tree-node);
+  padding: 0 var(--space-8);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  color: var(--color-fg-2);
+  font-size: var(--font-size-tree);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.row[data-level="2"] {
+  padding-inline-start: calc(var(--space-8) + var(--space-16));
+}
+
+.row[data-level="3"] {
+  padding-inline-start: calc(var(--space-8) + 2 * var(--space-16));
+}
+
+.row[data-level="4"] {
+  padding-inline-start: calc(var(--space-8) + 3 * var(--space-16));
+}
+
+.row[data-level="5"] {
+  padding-inline-start: calc(var(--space-8) + 4 * var(--space-16));
+}
+
+.row[data-level="6"] {
+  padding-inline-start: calc(var(--space-8) + 5 * var(--space-16));
+}
+
+.item:hover > .row {
+  background: var(--color-hover);
+  color: var(--color-ink);
+}
+
+.item[aria-selected="true"] > .row {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* The ring goes on the row, inset, so a scrolling pane never clips it. */
+.item:focus-visible {
+  outline: none;
+}
+
+.item:focus-visible > .row {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.chevron {
+  display: inline-flex;
+  color: var(--color-fg-3);
+}
+
+.spacer {
+  flex: none;
+  inline-size: var(--size-icon-small);
+}
+
+.label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  margin-inline-start: auto;
+  padding-inline-start: var(--space-8);
+  color: var(--color-fg-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-kbd);
+  font-weight: var(--font-weight-regular);
+}

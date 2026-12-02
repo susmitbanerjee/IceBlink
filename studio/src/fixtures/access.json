@@ -1,0 +1,65 @@
+{
+  "canTestAs": true,
+  "grants": [
+    {
+      "principal": "analyst",
+      "kind": "role",
+      "table": {
+        "namespace": "sales",
+        "table": "orders"
+      },
+      "rowFilter": null,
+      "maskedColumns": []
+    },
+    {
+      "principal": "customer-dashboards",
+      "kind": "service",
+      "table": {
+        "namespace": "sales",
+        "table": "orders"
+      },
+      "rowFilter": "tenant_id = caller's tenant",
+      "maskedColumns": ["customer_id"]
+    },
+    {
+      "principal": "support-copilot",
+      "kind": "agent",
+      "table": {
+        "namespace": "sales",
+        "table": "orders"
+      },
+      "rowFilter": null,
+      "maskedColumns": ["customer_id"]
+    },
+    {
+      "principal": "sales-research",
+      "kind": "agent",
+      "table": {
+        "namespace": "sales",
+        "table": "orders"
+      },
+      "rowFilter": null,
+      "maskedColumns": ["customer_id"]
+    },
+    {
+      "principal": "#sales-ops",
+      "kind": "slack",
+      "table": {
+        "namespace": "sales",
+        "table": "orders"
+      },
+      "rowFilter": null,
+      "maskedColumns": ["customer_id"]
+    },
+    {
+      "principal": "bi-reader",
+      "kind": "service",
+      "table": {
+        "namespace": "sales",
+        "table": "orders"
+      },
+      "rowFilter": null,
+      "maskedColumns": ["customer_id"]
+    }
+  ]
+}

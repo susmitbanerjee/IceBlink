@@ -57,7 +57,7 @@ A failure says what went wrong and how to fix it, on stderr, and exits with:
 | 2 | bad usage |
 | 69 | catalog unreachable or unauthorised |
 | 70 | internal error (a bug in Iceblink) |
-| 71 | cannot bind the Postgres listener |
+| 71 | cannot bind the Postgres or Studio listener |
 | 78 | config invalid |
 
 ## Limits

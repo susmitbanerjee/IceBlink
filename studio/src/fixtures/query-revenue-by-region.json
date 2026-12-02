@@ -1,0 +1,37 @@
+{
+  "query": {
+    "id": "q-20261118-141012-0057",
+    "principal": "bi-reader",
+    "client": "bi",
+    "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+    "status": "ok",
+    "startedAt": "2026-11-18T14:09:12+05:30",
+    "elapsedMs": 1031.4,
+    "rows": "5",
+    "filesRead": 57,
+    "bytesRead": "987918755"
+  },
+  "sql": "SELECT region,\n       count(*)    AS orders,\n       sum(amount) AS revenue_inr\n  FROM sales.orders\n WHERE created_at >= now() - interval '7 days'\n GROUP BY region ORDER BY revenue_inr DESC\n LIMIT 10;",
+  "receipt": {
+    "tables": [
+      {
+        "namespace": "sales",
+        "table": "orders",
+        "snapshotId": "8841",
+        "filesRead": 57,
+        "filesTotal": 1204,
+        "bytesRead": "987918755",
+        "fileIndexes": [
+          1147, 1148, 1149, 1150, 1151, 1152, 1153, 1154, 1155, 1156, 1157, 1158, 1159, 1160, 1161,
+          1162, 1163, 1164, 1165, 1166, 1167, 1168, 1169, 1170, 1171, 1172, 1173, 1174, 1175, 1176,
+          1177, 1178, 1179, 1180, 1181, 1182, 1183, 1184, 1185, 1186, 1187, 1188, 1189, 1190, 1191,
+          1192, 1193, 1194, 1195, 1196, 1197, 1198, 1199, 1200, 1201, 1202, 1203
+        ]
+      }
+    ],
+    "bytesRead": "987918755",
+    "elapsedMs": 1031.4,
+    "policies": []
+  },
+  "error": null
+}

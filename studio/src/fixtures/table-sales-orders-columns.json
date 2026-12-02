@@ -1,0 +1,151 @@
+{
+  "snapshotId": "8841",
+  "sampleRows": 100000,
+  "columns": [
+    {
+      "name": "order_id",
+      "sqlType": "bigint",
+      "nullable": false,
+      "nulls": "0",
+      "min": "9000000000",
+      "max": "90412877311",
+      "histogram": {
+        "edges": ["9000000000", "29000000000", "49000000000", "69000000000", "90412877311"],
+        "counts": [24811, 25102, 24930, 25157]
+      },
+      "topValues": []
+    },
+    {
+      "name": "tenant_id",
+      "sqlType": "text",
+      "nullable": false,
+      "nulls": "0",
+      "min": "m-0001",
+      "max": "m-1999",
+      "histogram": null,
+      "topValues": [
+        {
+          "value": "m-0412",
+          "count": 9400,
+          "share": 0.094
+        },
+        {
+          "value": "m-0088",
+          "count": 7100,
+          "share": 0.071
+        },
+        {
+          "value": "m-1931",
+          "count": 5600,
+          "share": 0.056
+        }
+      ]
+    },
+    {
+      "name": "customer_id",
+      "sqlType": "text",
+      "nullable": true,
+      "nulls": "11042331",
+      "min": "C-00001",
+      "max": "C-59999",
+      "histogram": null,
+      "topValues": [
+        {
+          "value": null,
+          "count": 600,
+          "share": 0.006
+        },
+        {
+          "value": "C-20931",
+          "count": 41,
+          "share": 0.00041
+        }
+      ]
+    },
+    {
+      "name": "region",
+      "sqlType": "text",
+      "nullable": false,
+      "nulls": "0",
+      "min": "Bengaluru",
+      "max": "Pune",
+      "histogram": null,
+      "topValues": [
+        {
+          "value": "Bengaluru",
+          "count": 27100,
+          "share": 0.271
+        },
+        {
+          "value": "Mumbai",
+          "count": 23800,
+          "share": 0.23800000000000002
+        },
+        {
+          "value": "Delhi NCR",
+          "count": 22300,
+          "share": 0.223
+        },
+        {
+          "value": "Hyderabad",
+          "count": 14700,
+          "share": 0.147
+        },
+        {
+          "value": "Pune",
+          "count": 12100,
+          "share": 0.121
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "sqlType": "text",
+      "nullable": false,
+      "nulls": "0",
+      "min": "paid",
+      "max": "refunded",
+      "histogram": null,
+      "topValues": [
+        {
+          "value": "paid",
+          "count": 91200,
+          "share": 0.912
+        },
+        {
+          "value": "pending",
+          "count": 5300,
+          "share": 0.053
+        },
+        {
+          "value": "refunded",
+          "count": 3500,
+          "share": 0.035
+        }
+      ]
+    },
+    {
+      "name": "amount",
+      "sqlType": "numeric(12,2)",
+      "nullable": false,
+      "nulls": "0",
+      "min": "9.00",
+      "max": "184999.00",
+      "histogram": {
+        "edges": ["0.00", "500.00", "1000.00", "2500.00", "184999.00"],
+        "counts": [38120, 27410, 22950, 11520]
+      },
+      "topValues": []
+    },
+    {
+      "name": "created_at",
+      "sqlType": "timestamptz",
+      "nullable": false,
+      "nulls": "0",
+      "min": "2025-11-19T00:00:04+05:30",
+      "max": "2026-11-18T13:58:44+05:30",
+      "histogram": null,
+      "topValues": []
+    }
+  ]
+}

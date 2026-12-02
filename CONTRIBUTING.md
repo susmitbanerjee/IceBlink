@@ -46,6 +46,10 @@ ADRs and CHANGELOG.md), `cargo fmt --check`,
 `cargo clippy --all-targets --all-features -- -D warnings`, `cargo nextest run --workspace` and
 `cargo deny check`, and stops at the first failure.
 
+A change under `studio/` also passes Studio's gate. It needs Node (the version in
+`studio/.node-version`); pnpm comes through corepack. From the repository root, run
+`make studio-setup` once, then `make studio-check`. The engine gate never needs Node.
+
 ## End-to-end suites
 
 The SQL logic and TPC-H suites run with the gate. A few things need care:

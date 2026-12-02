@@ -1,0 +1,7 @@
+error: cannot construct `AuthedPrincipal` with struct literal syntax due to private fields
+ --> tests/ui/forged_principal.rs:4:19
+  |
+4 |     let _forged = AuthedPrincipal { principal: Principal::new("admin") };
+  |                   ^^^^^^^^^^^^^^^   ---------------------------------- private field
+  |
+  = note: ...and other private field `remaining` that was not provided

@@ -1,5 +1,6 @@
 //! Iceblink's startup and shutdown, given a checked config and a connected catalog: list the
-//! catalog, bind the listener, serve until the token is cancelled, then drain.
+//! catalog, bind the listeners (Postgres, and Studio when it is on), serve until the token is
+//! cancelled, then drain.
 //!
 //! Tests call [`start`] and [`Started::serve`] with an iceblink-testkit catalog;
 //! `iceblink serve` calls [`run`], which is the two together.
@@ -12,11 +13,15 @@ use std::time::Instant;
 use iceblink_catalog::{CatalogError, LakeCatalog};
 use iceblink_pg::{PgError, ServerSettings, ShutdownSummary, serve_on};
 use iceblink_scan::{CATALOG_NAME, LakeCatalogProvider, RefreshSummary, new_session};
+use iceblink_studio::{Bundle, StudioError, StudioSettings};
 use tokio::net::TcpListener;
 use tokio_util::sync::CancellationToken;
 
 use crate::cli::output;
 use crate::config::ValidConfig;
+
+/// The version Studio's API reports.
+const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 #[cfg(test)]
 mod tests;
@@ -59,6 +64,18 @@ pub enum AppError {
     /// The Postgres server failed.
     #[error(transparent)]
     Server(#[from] PgError),
+    /// The Studio listener couldn't bind.
+    #[error("cannot listen on {listen} for Studio: {source}")]
+    StudioBind {
+        /// The address from studio.http_listen.
+        listen: SocketAddr,
+        /// What the operating system said.
+        #[source]
+        source: io::Error,
+    },
+    /// Studio's HTTP server failed.
+    #[error(transparent)]
+    Studio(#[from] StudioError),
 }
 
 impl AppError {
@@ -66,28 +83,45 @@ impl AppError {
     pub fn fix(&self) -> String {
         match self {
             Self::Catalog(error) => error.fix(),
-            Self::Bind { listen, source } => bind_fix(*listen, source.kind()),
-            Self::Server(_) => "see the log for details".to_owned(),
+            Self::Bind { listen, source } => bind_fix(&POSTGRES, *listen, source.kind()),
+            Self::StudioBind { listen, source } => bind_fix(&STUDIO, *listen, source.kind()),
+            Self::Server(_) | Self::Studio(_) => "see the log for details".to_owned(),
         }
     }
 }
 
-fn bind_fix(listen: SocketAddr, kind: io::ErrorKind) -> String {
+/// A listener as iceblink.toml names it, for bind fixes.
+struct ListenKey {
+    key: &'static str,
+    usual_port: u16,
+}
+
+const POSTGRES: ListenKey = ListenKey {
+    key: "pg_listen",
+    usual_port: 5432,
+};
+const STUDIO: ListenKey = ListenKey {
+    key: "studio.http_listen",
+    usual_port: 8123,
+};
+
+fn bind_fix(listener: &ListenKey, listen: SocketAddr, kind: io::ErrorKind) -> String {
+    let ListenKey { key, usual_port } = listener;
     let port = listen.port();
     match kind {
         io::ErrorKind::AddrInUse => format!(
-            "port {port} is already in use: stop the other server, or set pg_listen to a free \
-             port in iceblink.toml"
+            "port {port} is already in use: stop the other server, or set {key} to a free port \
+             in iceblink.toml"
         ),
         io::ErrorKind::PermissionDenied => format!(
-            "port {port} needs extra privileges: set pg_listen to a port of 1024 or above, such \
-             as 5432"
+            "port {port} needs extra privileges: set {key} to a port of 1024 or above, such as \
+             {usual_port}"
         ),
         io::ErrorKind::AddrNotAvailable => format!(
-            "{} is not an address of this machine: set pg_listen to 127.0.0.1:{port}",
+            "{} is not an address of this machine: set {key} to 127.0.0.1:{port}",
             listen.ip()
         ),
-        _ => "check pg_listen in iceblink.toml".to_owned(),
+        _ => format!("check {key} in iceblink.toml"),
     }
 }
 
@@ -104,13 +138,13 @@ pub async fn run(
     start(config, deps).await?.serve(shutdown).await
 }
 
-/// Lists the catalog and binds the listener, printing a line for each, then the connection URL
+/// Lists the catalog and binds the listeners, printing a line for each, then the connection URL
 /// and the psql command.
 ///
 /// # Errors
 ///
-/// [`AppError::Catalog`] when listing fails, [`AppError::Bind`] when the address is taken or
-/// not allowed.
+/// [`AppError::Catalog`] when listing fails, [`AppError::Bind`] or [`AppError::StudioBind`]
+/// when an address is taken or not allowed.
 pub async fn start(config: ValidConfig, deps: Deps) -> Result<Started, AppError> {
     let provider = Arc::new(LakeCatalogProvider::new(
         Arc::new(deps.catalog),
@@ -125,6 +159,10 @@ pub async fn start(config: ValidConfig, deps: Deps) -> Result<Started, AppError>
     let listener = TcpListener::bind(listen).await.map_err(bind_error)?;
     let address = listener.local_addr().map_err(bind_error)?;
     output::ok("postgres", &format!("listening on {address}"), None);
+    let studio = match config.studio {
+        Some(settings) => Some(bind_studio(settings).await?),
+        None => None,
+    };
     output::ready(&format!("postgres://{address}/{CATALOG_NAME}"));
     output::next(&psql_command(address));
     Ok(Started {
@@ -132,15 +170,31 @@ pub async fn start(config: ValidConfig, deps: Deps) -> Result<Started, AppError>
         provider,
         server: config.server,
         address,
+        studio,
     })
 }
 
-/// A started Iceblink: the catalog listed and the listener bound.
+/// Binds Studio's listener and prints where Studio is. Warns when this build has no Studio
+/// files, since /studio then answers 404.
+async fn bind_studio(settings: StudioSettings) -> Result<(TcpListener, SocketAddr), AppError> {
+    let listen = settings.listen;
+    let bind_error = |source| AppError::StudioBind { listen, source };
+    let listener = TcpListener::bind(listen).await.map_err(bind_error)?;
+    let address = listener.local_addr().map_err(bind_error)?;
+    output::ok("studio", &format!("http://{address}/studio"), None);
+    if let Some(problem) = Bundle::current().problem() {
+        tracing::warn!("Studio answers 404 at /studio. {problem}");
+    }
+    Ok((listener, address))
+}
+
+/// A started Iceblink: the catalog listed and the listeners bound.
 pub struct Started {
     listener: TcpListener,
     provider: Arc<LakeCatalogProvider>,
     server: ServerSettings,
     address: SocketAddr,
+    studio: Option<(TcpListener, SocketAddr)>,
 }
 
 impl Started {
@@ -149,17 +203,42 @@ impl Started {
         self.address
     }
 
+    /// Where Studio listens, when `[studio]` turns it on.
+    pub fn studio_address(&self) -> Option<SocketAddr> {
+        self.studio.as_ref().map(|(_, address)| *address)
+    }
+
     /// Serves until `shutdown` is cancelled, waits for in-flight queries for the shutdown
-    /// grace, cancels the rest, and logs one summary line.
+    /// grace, cancels the rest, and logs one summary line. Studio stops with Postgres.
     ///
     /// # Errors
     ///
-    /// [`AppError::Server`] if the Postgres server fails.
+    /// [`AppError::Server`] if the Postgres server fails, [`AppError::Studio`] if Studio's does.
     pub async fn serve(self, shutdown: CancellationToken) -> Result<ShutdownSummary, AppError> {
         let provider = self.provider;
         let factory = move || new_session(Arc::clone(&provider));
+        // A child token, so Studio also stops when Postgres ends on its own.
+        let studio_stop = shutdown.child_token();
+        let studio = self.studio.map(|(listener, _)| {
+            tokio::spawn(iceblink_studio::serve(
+                listener,
+                VERSION,
+                studio_stop.clone(),
+            ))
+        });
         tracing::debug!(address = %self.address, "serving");
-        let summary = serve_on(self.listener, factory, self.server, shutdown).await?;
+        let served = serve_on(self.listener, factory, self.server, shutdown).await;
+        studio_stop.cancel();
+        let studio_served = match studio {
+            // A panic here is a bug in Studio; Postgres has already shut down cleanly.
+            Some(task) => task.await.unwrap_or_else(|error| {
+                tracing::error!(%error, "Studio's server task panicked; report it as a bug");
+                Ok(())
+            }),
+            None => Ok(()),
+        };
+        let summary = served?;
+        studio_served?;
         tracing::info!(
             queries_drained = summary.drained,
             queries_cancelled = summary.cancelled,

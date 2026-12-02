@@ -1,0 +1,35 @@
+[package]
+name = "iceblink-studio"
+description = "Serves Iceblink Studio, the browser view over Iceblink, under /studio."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+# Bundle studio/dist into the binary. The iceblink crate's studio feature turns it on; without it
+# /studio answers 404 and says how to get a build with Studio. Engine work never needs Node.
+bundle = ["dep:rust-embed"]
+
+[dependencies]
+axum = { workspace = true, features = ["http1", "json", "query", "tokio"] }
+getrandom.workspace = true
+# debug-embed: debug builds embed the files too, so Iceblink never reads them from disk.
+rust-embed = { workspace = true, optional = true, features = ["debug-embed"] }
+secrecy = { workspace = true, features = ["serde"] }
+serde = { workspace = true, features = ["std", "derive"] }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["net", "rt", "time"] }
+tokio-util.workspace = true
+tracing = { workspace = true, features = ["std"] }
+
+[dev-dependencies]
+serde_json = { workspace = true, features = ["std"] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "test-util"] }
+tower = { workspace = true, features = ["util"] }
+trybuild.workspace = true
+# serde-compat: ts-rs follows the serde attributes (rename_all, untagged) the JSON uses.
+ts-rs = { workspace = true, features = ["serde-compat"] }
+
+[lints]
+workspace = true

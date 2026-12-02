@@ -1,0 +1,45 @@
+/*
+ * Element defaults for the whole page. Everything else lives in a CSS Module beside its component.
+ * Motion is opt-in: a component that animates does so inside
+ * @media (prefers-reduced-motion: no-preference), so reduced motion needs no override here.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-7);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+/* data-focus shows the focus ring in the dev gallery without a keyboard. */
+:focus-visible,
+[data-focus] {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}

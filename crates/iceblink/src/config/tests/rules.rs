@@ -43,6 +43,67 @@ fn rule_1_pg_listen_must_be_loopback() {
 }
 
 #[test]
+fn rule_1_studio_http_listen_must_be_loopback_even_while_off() {
+    let not_loopback = |e: &ConfigError| matches!(e, ConfigError::StudioNotLoopback { .. });
+    check(
+        "rule 1, studio",
+        &[
+            ("no [studio] table", |_| {}, Expect::Valid),
+            (
+                "empty [studio] table",
+                |d| d.trailer = "[studio]",
+                Expect::Valid,
+            ),
+            (
+                "on, default address",
+                |d| d.trailer = "[studio]\nenabled = true",
+                Expect::Valid,
+            ),
+            (
+                "on, ipv6 loopback",
+                |d| d.trailer = "[studio]\nenabled = true\nhttp_listen = \"[::1]:8123\"",
+                Expect::Valid,
+            ),
+            (
+                "on, all interfaces",
+                |d| d.trailer = "[studio]\nenabled = true\nhttp_listen = \"0.0.0.0:8123\"",
+                Expect::Invalid(
+                    not_loopback,
+                    "studio.http_listen is 0.0.0.0:8123, but this build has no authentication, \
+                     so Studio only listens on loopback. fix: use http_listen = \
+                     \"127.0.0.1:8123\" in [studio] (password login arrives in v0.1)",
+                ),
+            ),
+            (
+                "off, private network address",
+                |d| d.trailer = "[studio]\nhttp_listen = \"192.168.1.10:8123\"",
+                Expect::Invalid(not_loopback, "only listens on loopback"),
+            ),
+            (
+                "misspelt key",
+                |d| d.trailer = "[studio]\nenable = true",
+                Expect::Invalid(
+                    |e| matches!(e, ConfigError::Parse { .. }),
+                    "unknown field `enable`, expected `enabled` or `http_listen`",
+                ),
+            ),
+        ],
+    );
+}
+
+#[test]
+fn studio_is_off_unless_studio_enabled_is_true() -> Result<(), ConfigError> {
+    assert_eq!(Doc::default().load()?.studio, None);
+    let on = Doc {
+        trailer: "[studio]\nenabled = true",
+        ..Doc::default()
+    };
+    let listen = on.load()?.studio.map(|studio| studio.listen.to_string());
+    assert_eq!(listen.as_deref(), Some("127.0.0.1:8123"));
+    Ok(())
+}
+
+#[test]
 fn rule_2_limits_stay_in_range() {
     let out_of_range = |e: &ConfigError| matches!(e, ConfigError::OutOfRange { .. });
     let not_a_duration = |e: &ConfigError| matches!(e, ConfigError::InvalidDuration { .. });

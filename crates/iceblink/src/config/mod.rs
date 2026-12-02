@@ -18,6 +18,7 @@ use std::path::{Path, PathBuf};
 use iceblink_catalog::CatalogSettings;
 use iceblink_pg::ServerSettings;
 use iceblink_scan::StorageSettings;
+use iceblink_studio::StudioSettings;
 
 pub(crate) use file::Config;
 
@@ -36,6 +37,8 @@ pub struct ValidConfig {
     pub(crate) catalog: CatalogSettings,
     /// Table storage and the locations Iceblink may read, for iceblink-scan.
     pub(crate) storage: StorageSettings,
+    /// Studio's listener, for iceblink-studio, when `[studio]` turns Studio on.
+    pub(crate) studio: Option<StudioSettings>,
 }
 
 /// Why iceblink.toml was refused. Display says what is wrong and why;
@@ -73,6 +76,15 @@ pub enum ConfigError {
          loopback"
     )]
     NotLoopback {
+        /// The address from the file.
+        listen: SocketAddr,
+    },
+    /// Rule 1 for Studio: `studio.http_listen` isn't a loopback address.
+    #[error(
+        "studio.http_listen is {listen}, but this build has no authentication, so Studio only \
+         listens on loopback"
+    )]
+    StudioNotLoopback {
         /// The address from the file.
         listen: SocketAddr,
     },
@@ -180,6 +192,10 @@ impl ConfigError {
             }
             Self::NotLoopback { listen } => format!(
                 "use pg_listen = \"127.0.0.1:{}\" (password login arrives in v0.1)",
+                listen.port()
+            ),
+            Self::StudioNotLoopback { listen } => format!(
+                "use http_listen = \"127.0.0.1:{}\" in [studio] (password login arrives in v0.1)",
                 listen.port()
             ),
             Self::OutOfRange { key, min, max, .. } => {

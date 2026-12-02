@@ -1,0 +1,246 @@
+{
+  "catalog": "glue",
+  "region": "ap-south-1",
+  "namespaces": [
+    {
+      "name": "crm",
+      "tables": [
+        {
+          "name": "accounts",
+          "snapshotId": "133",
+          "smallFiles": 0
+        },
+        {
+          "name": "contacts",
+          "snapshotId": "170",
+          "smallFiles": 3
+        },
+        {
+          "name": "leads",
+          "snapshotId": "207",
+          "smallFiles": 6
+        },
+        {
+          "name": "opportunities",
+          "snapshotId": "244",
+          "smallFiles": 9
+        },
+        {
+          "name": "activities",
+          "snapshotId": "281",
+          "smallFiles": 12
+        },
+        {
+          "name": "owners",
+          "snapshotId": "318",
+          "smallFiles": 15
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "tables": [
+        {
+          "name": "clicks",
+          "snapshotId": "21907",
+          "smallFiles": 0
+        },
+        {
+          "name": "page_views",
+          "snapshotId": "203",
+          "smallFiles": 3
+        },
+        {
+          "name": "sessions",
+          "snapshotId": "240",
+          "smallFiles": 6
+        },
+        {
+          "name": "signups",
+          "snapshotId": "277",
+          "smallFiles": 9
+        },
+        {
+          "name": "searches",
+          "snapshotId": "314",
+          "smallFiles": 12
+        },
+        {
+          "name": "carts",
+          "snapshotId": "351",
+          "smallFiles": 15
+        },
+        {
+          "name": "checkouts",
+          "snapshotId": "388",
+          "smallFiles": 1
+        },
+        {
+          "name": "errors",
+          "snapshotId": "425",
+          "smallFiles": 4
+        },
+        {
+          "name": "experiments",
+          "snapshotId": "462",
+          "smallFiles": 7
+        },
+        {
+          "name": "impressions",
+          "snapshotId": "499",
+          "smallFiles": 10
+        },
+        {
+          "name": "referrals",
+          "snapshotId": "536",
+          "smallFiles": 13
+        },
+        {
+          "name": "web_vitals",
+          "snapshotId": "573",
+          "smallFiles": 16
+        }
+      ]
+    },
+    {
+      "name": "finance",
+      "tables": [
+        {
+          "name": "ledger",
+          "snapshotId": "1307",
+          "smallFiles": 0
+        },
+        {
+          "name": "invoices",
+          "snapshotId": "214",
+          "smallFiles": 3
+        },
+        {
+          "name": "payments",
+          "snapshotId": "251",
+          "smallFiles": 6
+        },
+        {
+          "name": "refunds",
+          "snapshotId": "288",
+          "smallFiles": 9
+        },
+        {
+          "name": "payouts",
+          "snapshotId": "325",
+          "smallFiles": 12
+        },
+        {
+          "name": "fx_rates",
+          "snapshotId": "362",
+          "smallFiles": 15
+        },
+        {
+          "name": "cost_centres",
+          "snapshotId": "399",
+          "smallFiles": 1
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "tables": [
+        {
+          "name": "stock",
+          "snapshotId": "402",
+          "smallFiles": 0
+        },
+        {
+          "name": "warehouses",
+          "snapshotId": "236",
+          "smallFiles": 3
+        },
+        {
+          "name": "suppliers",
+          "snapshotId": "273",
+          "smallFiles": 6
+        },
+        {
+          "name": "purchase_orders",
+          "snapshotId": "310",
+          "smallFiles": 9
+        },
+        {
+          "name": "transfers",
+          "snapshotId": "347",
+          "smallFiles": 12
+        },
+        {
+          "name": "adjustments",
+          "snapshotId": "384",
+          "smallFiles": 15
+        }
+      ]
+    },
+    {
+      "name": "sales",
+      "tables": [
+        {
+          "name": "orders",
+          "snapshotId": "8841",
+          "smallFiles": 312
+        },
+        {
+          "name": "refunds",
+          "snapshotId": "192",
+          "smallFiles": 3
+        },
+        {
+          "name": "returns",
+          "snapshotId": "229",
+          "smallFiles": 6
+        }
+      ]
+    },
+    {
+      "name": "support",
+      "tables": [
+        {
+          "name": "tickets",
+          "snapshotId": "5520",
+          "smallFiles": 0
+        },
+        {
+          "name": "replies",
+          "snapshotId": "214",
+          "smallFiles": 3
+        },
+        {
+          "name": "agents",
+          "snapshotId": "251",
+          "smallFiles": 6
+        },
+        {
+          "name": "csat",
+          "snapshotId": "288",
+          "smallFiles": 9
+        },
+        {
+          "name": "macros",
+          "snapshotId": "325",
+          "smallFiles": 12
+        },
+        {
+          "name": "sla_breaches",
+          "snapshotId": "362",
+          "smallFiles": 15
+        },
+        {
+          "name": "tags",
+          "snapshotId": "399",
+          "smallFiles": 1
+        },
+        {
+          "name": "queues",
+          "snapshotId": "436",
+          "smallFiles": 4
+        }
+      ]
+    }
+  ]
+}
