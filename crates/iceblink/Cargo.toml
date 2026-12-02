@@ -12,6 +12,11 @@ path = "src/main.rs"
 # The library carries the docs; documenting both would collide on the name.
 doc = false
 
+[features]
+# Bundle Studio (studio/dist) into the binary and serve it under /studio. Needs make studio-build
+# first; a release build refuses to compile without it (docs/adr/0016-studio-stack.md).
+studio = ["iceblink-studio/bundle"]
+
 [dependencies]
 anyhow = { workspace = true, features = ["std"] }
 # No "color" feature: help and usage errors stay plain text (ADR 0010).
@@ -19,6 +24,7 @@ clap = { workspace = true, features = ["std", "help", "usage", "error-context", 
 iceblink-catalog.workspace = true
 iceblink-pg.workspace = true
 iceblink-scan.workspace = true
+iceblink-studio.workspace = true
 secrecy.workspace = true
 serde = { workspace = true, features = ["std", "derive"] }
 thiserror.workspace = true
@@ -35,7 +41,7 @@ assert_cmd.workspace = true
 iceblink-testkit.workspace = true
 futures = { workspace = true, features = ["std"] }
 tempfile.workspace = true
-tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+tokio = { workspace = true, features = ["io-util", "macros", "rt-multi-thread"] }
 tokio-postgres = { workspace = true, features = ["runtime"] }
 wiremock.workspace = true
 

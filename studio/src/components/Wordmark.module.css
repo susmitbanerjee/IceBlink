@@ -1,0 +1,28 @@
+.wordmark {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wordmark);
+  line-height: var(--line-height-title);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.default {
+  font-size: var(--font-size-wordmark);
+}
+
+.large {
+  font-size: var(--font-size-page-title);
+}
+
+.blink {
+  color: var(--color-accent);
+}
+
+.dark {
+  color: var(--color-on-ink);
+}
+
+.dark .blink {
+  color: var(--color-accent-on-ink);
+}

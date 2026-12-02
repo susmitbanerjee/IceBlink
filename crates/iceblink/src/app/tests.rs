@@ -25,7 +25,11 @@ async fn orders() -> Result<Fixture, Box<dyn Error>> {
 
 /// An iceblink.toml for `fixture`, listening on `pg_listen`.
 fn config(fixture: &Fixture, pg_listen: &str) -> Result<ValidConfig, Box<dyn Error>> {
-    let text = format!(
+    Ok(from_toml(&config_text(fixture, pg_listen), &|_| None)?)
+}
+
+fn config_text(fixture: &Fixture, pg_listen: &str) -> String {
+    format!(
         r#"
         [server]
         pg_listen = "{pg_listen}"
@@ -43,8 +47,7 @@ fn config(fixture: &Fixture, pg_listen: &str) -> Result<ValidConfig, Box<dyn Err
         allow_local_files = true
         "#,
         prefix = fixture.warehouse_prefix()
-    );
-    Ok(from_toml(&text, &|_| None)?)
+    )
 }
 
 fn deps(fixture: &Fixture) -> Deps {
@@ -57,6 +60,11 @@ fn deps(fixture: &Fixture) -> Deps {
 async fn a_query_in_flight_at_shutdown_is_drained() -> TestResult {
     let fixture = orders().await?;
     let started = start(config(&fixture, "127.0.0.1:0")?, deps(&fixture)).await?;
+    assert_eq!(
+        started.studio_address(),
+        None,
+        "Studio is off without [studio]"
+    );
     let address = started.address();
     let shutdown = CancellationToken::new();
     let serving = tokio::spawn(started.serve(shutdown.clone()));
@@ -121,6 +129,78 @@ async fn a_port_in_use_fails_with_exit_71_and_names_the_port() -> TestResult {
     Ok(())
 }
 
+/// Sends GET `path` over plain HTTP/1.1 and returns the whole answer, head and body.
+async fn http_get(address: SocketAddr, path: &str) -> Result<String, Box<dyn Error>> {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+    let mut stream = tokio::net::TcpStream::connect(address).await?;
+    let request = format!("GET {path} HTTP/1.1\r\nHost: {address}\r\nConnection: close\r\n\r\n");
+    stream.write_all(request.as_bytes()).await?;
+    let mut answer = String::new();
+    stream.read_to_string(&mut answer).await?;
+    Ok(answer)
+}
+
+/// An iceblink.toml for `fixture` with Postgres on any free port and Studio on `http_listen`.
+fn studio_config(fixture: &Fixture, http_listen: &str) -> Result<ValidConfig, Box<dyn Error>> {
+    let text = config_text(fixture, "127.0.0.1:0")
+        + &format!("\n[studio]\nenabled = true\nhttp_listen = \"{http_listen}\"\n");
+    Ok(from_toml(&text, &|_| None)?)
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn studio_answers_on_its_own_listener_and_stops_with_iceblink() -> TestResult {
+    let fixture = orders().await?;
+    let started = start(studio_config(&fixture, "127.0.0.1:0")?, deps(&fixture)).await?;
+    let studio = started.studio_address().ok_or("Studio didn't bind")?;
+    let shutdown = CancellationToken::new();
+    let serving = tokio::spawn(started.serve(shutdown.clone()));
+
+    let answer = http_get(studio, "/studio").await?;
+    assert!(
+        answer
+            .to_ascii_lowercase()
+            .contains("content-security-policy: default-src 'self'"),
+        "{answer}"
+    );
+    // Without the studio feature, or before make studio-build, /studio says why it is empty.
+    match Bundle::current().problem() {
+        Some(problem) => {
+            assert!(answer.starts_with("HTTP/1.1 404"), "{answer}");
+            assert!(answer.contains(problem), "{answer}");
+        }
+        None => assert!(answer.starts_with("HTTP/1.1 200"), "{answer}"),
+    }
+
+    shutdown.cancel();
+    serving.await??;
+    assert!(
+        tokio::net::TcpStream::connect(studio).await.is_err(),
+        "Studio still accepts connections after shutdown"
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn a_studio_port_in_use_fails_with_exit_71_and_names_the_key() -> TestResult {
+    let fixture = orders().await?;
+    let taken = StdListener::bind(SocketAddr::from((Ipv4Addr::LOCALHOST, 0)))?;
+    let listen = taken.local_addr()?.to_string();
+
+    let Err(error) = start(studio_config(&fixture, &listen)?, deps(&fixture)).await else {
+        return Err("Studio started on a port that was already in use".into());
+    };
+    assert!(matches!(error, AppError::StudioBind { .. }), "{error:?}");
+    let failure = Failure::app(&error);
+    assert_eq!(failure.code(), 71);
+    assert!(
+        failure.fix().contains("studio.http_listen"),
+        "{}",
+        failure.fix()
+    );
+    Ok(())
+}
+
 #[test]
 fn the_catalog_line_counts_namespaces_and_tables() {
     let line = |namespaces, tables| catalog_summary(RefreshSummary { namespaces, tables });
@@ -149,7 +229,14 @@ fn psql_gets_a_port_only_when_it_isnt_5432() -> Result<(), std::net::AddrParseEr
 #[test]
 fn bind_fixes_follow_the_cause() -> Result<(), std::net::AddrParseError> {
     let listen: SocketAddr = "127.0.0.1:80".parse()?;
-    assert!(bind_fix(listen, io::ErrorKind::PermissionDenied).contains("1024 or above"));
-    assert!(bind_fix(listen, io::ErrorKind::AddrNotAvailable).contains("127.0.0.1:80"));
+    let fix = |listener, kind| bind_fix(listener, listen, kind);
+    assert!(
+        fix(&POSTGRES, io::ErrorKind::PermissionDenied).contains("1024 or above, such as 5432")
+    );
+    assert!(
+        fix(&POSTGRES, io::ErrorKind::AddrNotAvailable).contains("set pg_listen to 127.0.0.1:80")
+    );
+    assert!(fix(&STUDIO, io::ErrorKind::PermissionDenied).contains("such as 8123"));
+    assert!(fix(&STUDIO, io::ErrorKind::AddrInUse).contains("set studio.http_listen to a free"));
     Ok(())
 }

@@ -1,0 +1,22 @@
+.narrow {
+  display: flex;
+  max-inline-size: 220px;
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  inline-size: 220px;
+}
+
+.states {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-20);
+  align-items: start;
+}
+
+.toasts {
+  max-inline-size: 460px;
+}

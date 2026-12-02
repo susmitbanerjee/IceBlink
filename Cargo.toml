@@ -15,6 +15,7 @@ iceblink = { path = "crates/iceblink", version = "0.1.0-dev" }
 iceblink-catalog = { path = "crates/iceblink-catalog", version = "0.1.0-dev" }
 iceblink-pg = { path = "crates/iceblink-pg", version = "0.1.0-dev" }
 iceblink-scan = { path = "crates/iceblink-scan", version = "0.1.0-dev" }
+iceblink-studio = { path = "crates/iceblink-studio", version = "0.1.0-dev" }
 iceblink-testkit = { path = "crates/iceblink-testkit", version = "0.1.0-dev" }
 
 anyhow = { version = "1", default-features = false }
@@ -30,6 +31,9 @@ aws-credential-types = { version = "1", default-features = false }
 aws-sigv4 = { version = "1", default-features = false }
 aws-smithy-http-client = { version = "1", default-features = false }
 aws-smithy-runtime-api = { version = "1", default-features = false }
+# Studio's HTTP server (docs/adr/0016-studio-stack.md): tokio's own router, on the hyper and tower
+# already in the tree.
+axum = { version = "0.8", default-features = false }
 bytes = { version = "1", default-features = false }
 clap = { version = "4", default-features = false }
 # DataFusion 54 is the newest major all three families support; move them together, once a
@@ -37,6 +41,9 @@ clap = { version = "4", default-features = false }
 datafusion = { version = "54", default-features = false }
 datafusion-postgres = { version = "0.18", default-features = false }
 futures = { version = "0.3", default-features = false }
+# Studio session IDs: 256 bits from the operating system's generator. Already in the tree (rustls,
+# ring and the AWS SDK use it); MIT or Apache-2.0, rust-random project.
+getrandom = { version = "0.4", default-features = false }
 iceberg = { version = "0.11", default-features = false }
 iceberg-catalog-rest = { version = "0.11", default-features = false }
 iceberg-datafusion = { version = "0.11", default-features = false }
@@ -46,6 +53,8 @@ percent-encoding = { version = "2", default-features = false }
 # Must stay on the reqwest major that iceberg-catalog-rest uses: Iceblink hands it a
 # reqwest::Client.
 reqwest = { version = "0.12", default-features = false }
+# Bundles studio/dist into the binary behind the studio feature (docs/adr/0016-studio-stack.md).
+rust-embed = { version = "8", default-features = false }
 secrecy = { version = "0.10", default-features = false }
 serde = { version = "1", default-features = false }
 tempfile = { version = "3", default-features = false }
@@ -55,9 +64,18 @@ tokio = { version = "1", default-features = false }
 tpchgen = { version = "4", default-features = false }
 # Test client for iceblink-pg's server tests: the Postgres driver most Rust services use.
 tokio-postgres = { version = "0.7", default-features = false }
+# Test-only: Studio's API types round-trip through JSON in tests. Already in the tree via axum.
+serde_json = { version = "1", default-features = false }
+# Test-only: drives Studio's router without a socket (tower::ServiceExt::oneshot).
+tower = { version = "0.5", default-features = false }
+# Test-only: writes Studio's API types as TypeScript from the Rust structs (ADR 0016).
+ts-rs = { version = "12", default-features = false }
 # CancellationToken for shutdown; tokio's own utility crate, already in the tree via DataFusion.
 tokio-util = { version = "0.7", default-features = false }
 toml = { version = "1", default-features = false }
+# Test-only: proves a Studio API handler can't compile without AuthedPrincipal (compile-fail
+# tests). MIT or Apache-2.0, by dtolnay, widely used.
+trybuild = { version = "1", default-features = false }
 tracing = { version = "0.1", default-features = false }
 tracing-subscriber = { version = "0.3", default-features = false }
 # iceberg's StorageFactory is a typetag trait, so implementing it needs the same typetag.

@@ -1,0 +1,63 @@
+/* The 1px border sits inside the 20px height (border-box), as the boards' inset border does. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  block-size: var(--size-tag);
+  max-inline-size: 100%;
+  padding: 0 var(--space-6);
+  border: var(--border-width) solid var(--tag-line);
+  border-radius: var(--radius);
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-tag);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-tag);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Inside its own box, so a cut tag ends in a visible ellipsis. */
+.text {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ok {
+  --tag-fg: var(--color-ok);
+  --tag-bg: var(--color-ok-bg);
+  --tag-line: var(--color-ok-line);
+}
+
+.warn {
+  --tag-fg: var(--color-warn);
+  --tag-bg: var(--color-warn-bg);
+  --tag-line: var(--color-warn-line);
+}
+
+.err {
+  --tag-fg: var(--color-err);
+  --tag-bg: var(--color-err-bg);
+  --tag-line: var(--color-err-line);
+}
+
+.accent {
+  --tag-fg: var(--color-accent);
+  --tag-bg: var(--color-accent-0);
+  --tag-line: var(--color-accent-1);
+}
+
+.violet {
+  --tag-fg: var(--color-violet);
+  --tag-bg: var(--color-violet-bg);
+  --tag-line: var(--color-violet-line);
+}
+
+.neutral {
+  --tag-fg: var(--color-neutral);
+  --tag-bg: var(--color-neutral-bg);
+  --tag-line: var(--color-neutral-line);
+}

@@ -1,0 +1,49 @@
+.card {
+  min-inline-size: 0;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-12);
+  padding: var(--space-14) var(--space-18);
+  border-block-end: var(--border-width) solid var(--color-line);
+}
+
+.heading {
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-card-title);
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--color-fg-3);
+  font-size: var(--font-size-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.body {
+  padding: var(--space-18) var(--space-20);
+}
+
+.flush {
+  padding: 0;
+}

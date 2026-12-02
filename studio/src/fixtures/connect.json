@@ -1,0 +1,36 @@
+{
+  "clients": [
+    {
+      "client": "psql",
+      "title": "psql",
+      "host": "127.0.0.1",
+      "port": 5432,
+      "database": "iceblink",
+      "snippet": "psql -h 127.0.0.1 -U analyst iceblink"
+    },
+    {
+      "client": "bi",
+      "title": "Metabase",
+      "host": "127.0.0.1",
+      "port": 5432,
+      "database": "iceblink",
+      "snippet": "postgres://analyst@127.0.0.1:5432/iceblink"
+    },
+    {
+      "client": "agents",
+      "title": "MCP agents",
+      "host": "127.0.0.1",
+      "port": 5432,
+      "database": "iceblink",
+      "snippet": "postgres://growth-agent@127.0.0.1:5432/iceblink?application_name=mcp"
+    },
+    {
+      "client": "slack",
+      "title": "Slack",
+      "host": "127.0.0.1",
+      "port": 5432,
+      "database": "iceblink",
+      "snippet": "Connect the Iceblink Slack app with the service user slack-bot."
+    }
+  ]
+}

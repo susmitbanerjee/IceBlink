@@ -1,0 +1,11 @@
+.icon {
+  flex: none;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+}
+
+.small {
+  flex: none;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}

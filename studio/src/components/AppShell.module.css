@@ -1,0 +1,40 @@
+.shell {
+  display: flex;
+  flex-wrap: wrap;
+  min-block-size: 100vh;
+  background: var(--color-paper);
+}
+
+.sidebar {
+  flex: 1 1 var(--size-sidebar);
+  min-inline-size: 0;
+}
+
+.main {
+  display: flex;
+  flex: 999 1 calc(var(--size-sidebar) * 3);
+  flex-direction: column;
+  min-inline-size: 0;
+  background: var(--color-paper);
+}
+
+.main:focus {
+  outline: none;
+}
+
+.skipLink {
+  position: absolute;
+  inset-block-start: var(--space-8);
+  inset-inline-start: var(--space-8);
+  z-index: 1;
+  padding: var(--space-8) var(--space-12);
+  border: var(--border-width) solid var(--color-line-2);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+}

@@ -1,0 +1,7 @@
+{
+  "principal": "#sales-ops",
+  "allowed": false,
+  "reason": "#sales-ops has no grant on finance.ledger.",
+  "rowFilters": [],
+  "maskedColumns": []
+}

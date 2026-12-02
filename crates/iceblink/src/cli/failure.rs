@@ -13,7 +13,7 @@ use crate::config::ConfigError;
 pub(crate) const EXIT_CATALOG: u8 = 69;
 /// A bug in Iceblink (EX_SOFTWARE).
 pub(crate) const EXIT_INTERNAL: u8 = 70;
-/// The Postgres listener couldn't bind (EX_OSERR).
+/// The Postgres or Studio listener couldn't bind (EX_OSERR).
 pub(crate) const EXIT_BIND: u8 = 71;
 /// iceblink.toml is missing or invalid (EX_CONFIG).
 pub(crate) const EXIT_CONFIG: u8 = 78;
@@ -24,7 +24,7 @@ pub(crate) const EXIT_CODES_HELP: &str = "Exit codes:
   2   bad usage
   69  catalog unreachable or unauthorised
   70  internal error (a bug in Iceblink)
-  71  cannot bind the Postgres listener
+  71  cannot bind the Postgres or Studio listener
   78  config invalid";
 
 const REPORT_BUG: &str = "this is a bug in Iceblink: rerun with --log-level debug and report it \
@@ -70,6 +70,18 @@ impl Failure {
             AppError::Server(_) => Self {
                 code: EXIT_INTERNAL,
                 label: "postgres",
+                what: error.to_string(),
+                fix: REPORT_BUG.to_owned(),
+            },
+            AppError::StudioBind { .. } => Self {
+                code: EXIT_BIND,
+                label: "studio",
+                what: error.to_string(),
+                fix: error.fix(),
+            },
+            AppError::Studio(_) => Self {
+                code: EXIT_INTERNAL,
+                label: "studio",
                 what: error.to_string(),
                 fix: REPORT_BUG.to_owned(),
             },
@@ -132,6 +144,19 @@ mod tests {
         });
         assert_eq!(bind.code(), 71);
         assert!(bind.fix().contains("port 5432"), "{}", bind.fix());
+
+        let studio_bind = Failure::app(&AppError::StudioBind {
+            listen: "127.0.0.1:8123".parse()?,
+            source: io::Error::from(io::ErrorKind::AddrInUse),
+        });
+        assert_eq!(studio_bind.code(), 71);
+        assert!(
+            studio_bind
+                .fix()
+                .contains("set studio.http_listen to a free port"),
+            "{}",
+            studio_bind.fix()
+        );
 
         let internal = Failure::internal(&anyhow::anyhow!("no runtime"));
         assert_eq!(internal.code(), 70);

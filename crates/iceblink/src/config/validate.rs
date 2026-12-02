@@ -6,9 +6,10 @@ use std::time::Duration;
 use iceblink_catalog::{CatalogSettings, CatalogTimeouts, SigV4Service, SigV4Settings};
 use iceblink_pg::ServerSettings;
 use iceblink_scan::StorageSettings;
+use iceblink_studio::StudioSettings;
 use url::{Host, Url};
 
-use super::file::{CatalogTable, Config, ServerTable, SigV4Table, StorageTable};
+use super::file::{CatalogTable, Config, ServerTable, SigV4Table, StorageTable, StudioTable};
 use super::{ConfigError, ValidConfig};
 
 /// How long a shutdown waits for in-flight queries before cancelling them. Not configurable
@@ -31,12 +32,24 @@ pub(super) fn validate(
         .as_ref()
         .and_then(|sigv4| sigv4.profile.clone());
     let storage = storage_settings(&config.storage, aws_profile)?;
+    let studio = studio_settings(&config.studio)?;
     let catalog = catalog_settings(config.catalog, lookup)?;
     Ok(ValidConfig {
         server,
         catalog,
         storage,
+        studio,
     })
+}
+
+/// Rule 1 for `[studio]`: loopback only, as for Postgres. Checked while Studio is off too, so
+/// turning it on can't bring a surprise.
+fn studio_settings(table: &StudioTable) -> Result<Option<StudioSettings>, ConfigError> {
+    let listen = table.http_listen;
+    if !listen.ip().is_loopback() {
+        return Err(ConfigError::StudioNotLoopback { listen });
+    }
+    Ok(table.enabled.then_some(StudioSettings { listen }))
 }
 
 /// Rules 1 and 2: loopback only, 1 to 1024 connections, statements between 1s and 1h.

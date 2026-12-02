@@ -1,0 +1,31 @@
+{
+  "namespace": "sales",
+  "table": "orders",
+  "location": "s3://acme-lake/sales/orders",
+  "formatVersion": 2,
+  "fileFormat": "parquet · zstd",
+  "snapshot": {
+    "id": "8841",
+    "sequenceNumber": "8841",
+    "parentId": "8840",
+    "committedAt": "2026-11-18T14:00:12+05:30",
+    "operation": "append",
+    "committedBy": "spark-etl",
+    "addedRows": "217174",
+    "removedRows": "0",
+    "addedFiles": 10,
+    "removedFiles": 0
+  },
+  "files": 1204,
+  "rows": "2351035532",
+  "sizeBytes": "159870415122",
+  "partitioning": [
+    {
+      "column": "created_at",
+      "transform": "day"
+    }
+  ],
+  "sortedBy": [],
+  "smallFiles": 312,
+  "deleteFiles": 0
+}

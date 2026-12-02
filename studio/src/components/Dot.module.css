@@ -1,0 +1,36 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.dot {
+  flex: 0 0 var(--size-dot);
+  inline-size: var(--size-dot);
+  block-size: var(--size-dot);
+  border-radius: var(--radius-dot);
+}
+
+.ok {
+  background: var(--color-dot-ok);
+}
+
+.warn {
+  background: var(--color-warn);
+}
+
+.err {
+  background: var(--color-err);
+}
+
+.accent {
+  background: var(--color-accent);
+}
+
+.violet {
+  background: var(--color-violet);
+}
+
+.neutral {
+  background: var(--color-fg-4);
+}

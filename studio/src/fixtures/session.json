@@ -1,0 +1,5 @@
+{
+  "user": "analyst",
+  "expiresInSeconds": 43200,
+  "idleTimeoutSeconds": 1800
+}

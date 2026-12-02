@@ -1,0 +1,28 @@
+.anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Ink on paper needs no shadow to stand apart; shadows stay with popovers and dialogs. */
+.tooltip {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-6));
+  inset-inline-start: 50%;
+  z-index: 2;
+  inline-size: max-content;
+  max-inline-size: 32ch;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: var(--font-size-secondary);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  text-align: start;
+  white-space: normal;
+  transform: translateX(-50%);
+}
+
+.tooltip[hidden] {
+  display: none;
+}

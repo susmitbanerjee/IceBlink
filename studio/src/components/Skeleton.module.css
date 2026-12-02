@@ -1,0 +1,37 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.line,
+.block {
+  display: block;
+  border-radius: var(--radius);
+  background: var(--color-hover);
+}
+
+.line {
+  block-size: var(--space-12);
+}
+
+.line:last-child:not(:first-of-type) {
+  inline-size: 60%;
+}
+
+.block {
+  block-size: calc(var(--size-row) * 3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line,
+  .block {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    background: var(--color-hover-2);
+  }
+}

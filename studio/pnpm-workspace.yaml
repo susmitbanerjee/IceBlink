@@ -1,0 +1,7 @@
+# pnpm settings for Studio (pnpm 12 reads them here, not from .npmrc).
+# Fail the install on a Node that package.json's engines rejects.
+engineStrict: true
+# Let a release age a week before installing it, as Dependabot's cooldown does for Cargo.
+minimumReleaseAge: 10080
+# No dependency runs install scripts unless it is listed here as true.
+allowBuilds: {}

@@ -1,0 +1,15 @@
+.full {
+  inline-size: 100%;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: var(--space-20);
+  align-items: start;
+}
+
+.pane {
+  padding: var(--space-8);
+  background: var(--color-sub);
+}

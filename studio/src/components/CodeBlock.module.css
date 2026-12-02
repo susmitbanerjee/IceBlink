@@ -1,0 +1,51 @@
+.code {
+  margin: 0;
+  padding: var(--space-14) var(--space-16) var(--space-14) 0;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-secondary);
+  font-variant-ligatures: none;
+  line-height: var(--line-height-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  display: flex;
+}
+
+.gutter {
+  flex: none;
+  inline-size: calc(var(--space-32) + var(--space-14));
+  padding-inline-end: var(--space-16);
+  color: var(--color-fg-3);
+  text-align: end;
+  user-select: none;
+}
+
+.text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.keyword {
+  color: var(--color-sql-keyword);
+  font-weight: var(--font-weight-medium);
+}
+
+.function {
+  color: var(--color-sql-function);
+}
+
+.string {
+  color: var(--color-sql-string);
+}
+
+.number {
+  color: var(--color-sql-number);
+}
+
+.comment {
+  color: var(--color-sql-comment);
+  font-style: italic;
+}

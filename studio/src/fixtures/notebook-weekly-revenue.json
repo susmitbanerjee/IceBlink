@@ -1,0 +1,15 @@
+{
+  "id": "weekly-revenue",
+  "title": "Weekly revenue",
+  "updatedAt": "2026-11-18T14:08:02+05:30",
+  "cells": [
+    {
+      "id": "c1",
+      "sql": "SELECT region,\n       count(*)    AS orders,\n       sum(amount) AS revenue_inr\n  FROM sales.orders\n WHERE created_at >= now() - interval '7 days'\n GROUP BY region ORDER BY revenue_inr DESC;"
+    },
+    {
+      "id": "c2",
+      "sql": "SELECT date_trunc('day', created_at) AS day, sum(amount)\n  FROM sales.orders\n GROUP BY 1 ORDER BY 1;"
+    }
+  ]
+}

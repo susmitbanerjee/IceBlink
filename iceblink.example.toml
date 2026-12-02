@@ -56,3 +56,11 @@ allow_local_files = false
 # containers. Requests stay SigV4-signed, but they and the table data are readable on that
 # network: only on a private network you control. Iceblink logs a warning when it is used.
 allow_plain_http = false
+
+[studio]
+# Iceblink Studio, the browser view over Iceblink, at http://<http_listen>/studio. Needs an
+# iceblink built with Studio: make studio-build, then cargo build --release --features studio.
+enabled = false
+# Address Studio's HTTP listener binds. Loopback only (127.0.0.0/8 or [::1]), like pg_listen,
+# until password login arrives in v0.1.
+http_listen = "127.0.0.1:8123"

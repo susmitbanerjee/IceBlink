@@ -1,0 +1,17 @@
+error[E0277]: the trait bound `((),): StartsWithPrincipal` is not satisfied
+ --> tests/ui/without_principal.rs:8:36
+  |
+8 |     let _routes = ApiRoutes::new().get("/tables", tables);
+  |                                    ^^^ the trait `StartsWithPrincipal` is not implemented for `((),)`
+  |
+  = help: the following other types implement trait `StartsWithPrincipal`:
+            (T₁, T₂, …, Tₙ) for tuples of arity 2 up to and including 6
+note: required by a bound in `ApiRoutes::get`
+ --> src/auth/routes.rs
+  |
+  | impl ApiRoutes {
+...
+  |     pub fn get<H, T>(self, path: &str, handler: H) -> Self
+...
+  |         T: StartsWithPrincipal + 'static,
+  |            ^^^^^^^^^^^^^^^^^^^ required by this bound in `ApiRoutes::get`

@@ -73,7 +73,7 @@ fn help_lists_every_exit_code() -> TestResult {
         "  2   bad usage",
         "  69  catalog unreachable or unauthorised",
         "  70  internal error",
-        "  71  cannot bind the Postgres listener",
+        "  71  cannot bind the Postgres or Studio listener",
         "  78  config invalid",
     ] {
         assert!(help.contains(line), "--help lacks {line:?}:\n{help}");
