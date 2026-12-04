@@ -44,7 +44,7 @@ export interface HttpApiOptions {
 
 interface Call {
   readonly method?: "GET" | "POST" | "PUT" | "DELETE";
-  readonly query?: Readonly<Record<string, string | null | undefined>>;
+  readonly query?: Readonly<Record<string, string | number | null | undefined>>;
   readonly body?: unknown;
   readonly signal?: AbortSignal | undefined;
 }
@@ -108,7 +108,7 @@ export class HttpApi implements StudioApi {
     const url = new URL(`${API_ROOT}${path}`, this.#origin);
     for (const [key, value] of Object.entries(query)) {
       if (value !== null && value !== undefined) {
-        url.searchParams.set(key, value);
+        url.searchParams.set(key, String(value));
       }
     }
     return url;

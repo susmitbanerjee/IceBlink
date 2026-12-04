@@ -88,6 +88,8 @@
         "namespace": "sales",
         "table": "orders",
         "snapshotId": "8841",
+        "committedAt": "2026-11-18T13:58:44+05:30",
+        "committedBy": "spark-etl",
         "filesRead": 3,
         "filesTotal": 1204,
         "bytesRead": "301989888",
@@ -95,7 +97,15 @@
       }
     ],
     "bytesRead": "301989888",
-    "elapsedMs": 210.3,
+    "bytesFromCache": "301989888",
+    "rows": "10",
+    "elapsedMs": 44.3,
+    "timing": {
+      "planningMs": 6,
+      "metadataMs": 2.5,
+      "scanMs": 31.8,
+      "executionMs": 4
+    },
     "policies": []
   }
 }

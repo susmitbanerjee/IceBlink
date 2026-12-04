@@ -59,6 +59,8 @@ pub(crate) struct QuerySummary {
     pub(crate) client: ClientKind,
     /// The statement's fingerprint: literals replaced, so it never shows row data.
     pub(crate) fingerprint: String,
+    /// The tables it read, or tried to: a refused query names the tables it asked for.
+    pub(crate) tables: Vec<TableRef>,
     pub(crate) status: QueryStatus,
     pub(crate) started_at: Timestamp,
     pub(crate) elapsed_ms: f64,
@@ -75,11 +77,30 @@ pub(crate) struct TableRead {
     pub(crate) namespace: String,
     pub(crate) table: String,
     pub(crate) snapshot_id: Int64,
+    /// When the snapshot was committed.
+    pub(crate) committed_at: Timestamp,
+    /// The engine that committed it, such as `spark-etl`, when the snapshot summary says.
+    pub(crate) committed_by: Option<String>,
     pub(crate) files_read: SafeInt,
     pub(crate) files_total: SafeInt,
     pub(crate) bytes_read: Uint64,
     /// Positions in the table's `/files` arrays of the files read, for the file map.
     pub(crate) file_indexes: Vec<u32>,
+}
+
+/// Where a query's time went, in milliseconds. The parts add up to the receipt's `elapsedMs`.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[cfg_attr(test, derive(ts_rs::TS))]
+pub(crate) struct Timing {
+    /// Parsing, policy and planning the scan.
+    pub(crate) planning_ms: f64,
+    /// Reading manifest lists and manifests.
+    pub(crate) metadata_ms: f64,
+    /// Reading data files from storage or cache.
+    pub(crate) scan_ms: f64,
+    /// Joins, aggregates and sending rows.
+    pub(crate) execution_ms: f64,
 }
 
 /// A query's receipt: every snapshot, file and byte it read, and the policy that applied.
@@ -88,8 +109,14 @@ pub(crate) struct TableRead {
 #[cfg_attr(test, derive(ts_rs::TS))]
 pub(crate) struct Receipt {
     pub(crate) tables: Vec<TableRead>,
+    /// Bytes read from object storage.
     pub(crate) bytes_read: Uint64,
+    /// Bytes served from Iceblink's cache instead.
+    pub(crate) bytes_from_cache: Uint64,
+    /// Rows the query returned.
+    pub(crate) rows: Int64,
     pub(crate) elapsed_ms: f64,
+    pub(crate) timing: Timing,
     /// The policy rules that shaped the answer, in words, such as a row filter.
     pub(crate) policies: Vec<String>,
 }

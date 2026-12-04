@@ -117,4 +117,28 @@ describe("countText", () => {
   ])("%s of %s", (shown, total, text) => {
     expect(countText(shown, total)).toBe(text);
   });
+
+  it("draws a column from its render function and still sorts by the value", () => {
+    render(
+      <DataTable
+        label="Regions"
+        columns={[
+          {
+            key: "region",
+            label: "region",
+            render: (row) => <a href={`#${row.region}`}>{`Go to ${row.region}`}</a>,
+          },
+        ]}
+        rows={[{ region: "Mumbai" }, { region: "Bengaluru" }]}
+        rowKey={(row) => row.region ?? ""}
+        height={200}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "region" }));
+    const links = screen.getAllByRole("link").map((link) => link.textContent);
+    expect(links).toEqual(["Go to Bengaluru", "Go to Mumbai"]);
+    expect(screen.getByRole("link", { name: "Go to Mumbai" }).closest("td")).not.toHaveAttribute(
+      "title",
+    );
+  });
 });

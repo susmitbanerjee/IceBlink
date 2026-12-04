@@ -1,0 +1,7 @@
+/*
+ * The list never squeezes its principal, client and table columns to nothing: below 640px it
+ * keeps that width and its scroller scrolls sideways, as DataTable's own scroller allows.
+ */
+.frame table {
+  min-inline-size: 640px;
+}

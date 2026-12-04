@@ -1,0 +1,89 @@
+.inline {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.full {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-inline-size: 0;
+}
+
+.svg {
+  display: block;
+}
+
+.bar {
+  fill: var(--color-accent);
+}
+
+.edges {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  color: var(--color-fg-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-kbd);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 88px) minmax(0, 1fr) minmax(0, 48px);
+  gap: var(--space-6) var(--space-8);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-data);
+}
+
+.top li {
+  display: contents;
+}
+
+.value,
+.null {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.null {
+  color: var(--color-fg-3);
+  font-style: italic;
+}
+
+.share {
+  inline-size: 100%;
+  block-size: var(--space-6);
+  border: 0;
+  background: var(--color-hover);
+  color: var(--color-accent);
+  appearance: none;
+}
+
+.share::-webkit-progress-bar {
+  background: var(--color-hover);
+}
+
+.share::-webkit-progress-value {
+  background: var(--color-accent);
+}
+
+.share::-moz-progress-bar {
+  background: var(--color-accent);
+}
+
+.percent {
+  color: var(--color-fg-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-kbd);
+  text-align: end;
+}
+
+.nulls {
+  margin: 0;
+  color: var(--color-fg-3);
+  font-size: var(--font-size-data);
+}

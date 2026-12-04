@@ -1,0 +1,19 @@
+.bench {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  inline-size: 100%;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.result {
+  color: var(--color-fg-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-data);
+}

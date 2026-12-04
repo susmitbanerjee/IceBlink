@@ -1,10 +1,34 @@
 {
   "queries": [
     {
+      "id": "q-20261118-140944-0001",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "running",
+      "startedAt": "2026-11-18T14:09:44+05:30",
+      "elapsedMs": 640,
+      "rows": "0",
+      "filesRead": 31,
+      "bytesRead": "100663296"
+    },
+    {
       "id": "q-20261118-141012-0057",
       "principal": "bi-reader",
       "client": "bi",
       "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
       "status": "ok",
       "startedAt": "2026-11-18T14:09:12+05:30",
       "elapsedMs": 1031.4,
@@ -13,10 +37,34 @@
       "bytesRead": "987918755"
     },
     {
+      "id": "q-20261118-140902-0002",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T14:09:02+05:30",
+      "elapsedMs": 310,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
       "id": "q-20261118-140851-0003",
       "principal": "#sales-ops",
       "client": "slack",
-      "fingerprint": "SELECT sum(amount) FROM finance.ledger WHERE period = $1",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
       "status": "refused",
       "startedAt": "2026-11-18T14:08:51+05:30",
       "elapsedMs": 4.2,
@@ -25,10 +73,34 @@
       "bytesRead": "0"
     },
     {
+      "id": "q-20261118-140805-0003",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T14:08:05+05:30",
+      "elapsedMs": 1110,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
       "id": "q-20261118-140702-0019",
       "principal": "growth-agent",
       "client": "agents",
-      "fingerprint": "SELECT count(*) FROM events.clicks WHERE campaign = $1",
+      "fingerprint": "SELECT * FROM events.clicks ORDER BY ts",
+      "tables": [
+        {
+          "namespace": "events",
+          "table": "clicks"
+        }
+      ],
       "status": "timeout",
       "startedAt": "2026-11-18T14:07:02+05:30",
       "elapsedMs": 120000,
@@ -37,29 +109,3433 @@
       "bytesRead": "201863503872"
     },
     {
-      "id": "q-20261118-140530-0011",
+      "id": "q-20261118-140631-0004",
       "principal": "analyst",
       "client": "psql",
-      "fingerprint": "SELECT status, count(*) FROM support.tickets GROUP BY status",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
       "status": "ok",
+      "startedAt": "2026-11-18T14:06:31+05:30",
+      "elapsedMs": 1950,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-140530-0005",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
       "startedAt": "2026-11-18T14:05:30+05:30",
-      "elapsedMs": 412.8,
-      "rows": "6",
-      "filesRead": 9,
-      "bytesRead": "73400320"
+      "elapsedMs": 22,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
     },
     {
       "id": "q-20261118-140144-0008",
       "principal": "analyst",
       "client": "studio",
       "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
       "status": "ok",
       "startedAt": "2026-11-18T14:01:44+05:30",
       "elapsedMs": 210.3,
       "rows": "10",
       "filesRead": 3,
       "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-135810-0006",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:58:10+05:30",
+      "elapsedMs": 640,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-135522-0007",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:55:22+05:30",
+      "elapsedMs": 1208.3,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-135414-0008",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:54:14+05:30",
+      "elapsedMs": 185.4,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-135209-0009",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:52:09+05:30",
+      "elapsedMs": 870.7,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-135047-0010",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:50:47+05:30",
+      "elapsedMs": 1295.8,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-134947-0011",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:49:47+05:30",
+      "elapsedMs": 510.9,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-134745-0012",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:47:45+05:30",
+      "elapsedMs": 1215.7,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-134524-0013",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:45:24+05:30",
+      "elapsedMs": 1437.6,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-134336-0014",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:43:36+05:30",
+      "elapsedMs": 1821.4,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-134245-0015",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:42:45+05:30",
+      "elapsedMs": 570.2,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-134116-0016",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:41:16+05:30",
+      "elapsedMs": 209.3,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-133956-0017",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:39:56+05:30",
+      "elapsedMs": 382.4,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261118-133822-0018",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:38:22+05:30",
+      "elapsedMs": 1610.6,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-133609-0019",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:36:09+05:30",
+      "elapsedMs": 994.6,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-133430-0020",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:34:30+05:30",
+      "elapsedMs": 1628.4,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-133333-0021",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:33:33+05:30",
+      "elapsedMs": 198.4,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-133212-0022",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:32:12+05:30",
+      "elapsedMs": 314.3,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261118-133044-0023",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:30:44+05:30",
+      "elapsedMs": 801.4,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-132824-0024",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:28:24+05:30",
+      "elapsedMs": 254.3,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-132615-0025",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-18T13:26:15+05:30",
+      "elapsedMs": 18.0,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261118-132443-0026",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:24:43+05:30",
+      "elapsedMs": 752.4,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-132244-0027",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-18T13:22:44+05:30",
+      "elapsedMs": 26.3,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261118-132041-0028",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:20:41+05:30",
+      "elapsedMs": 1020.1,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-131922-0029",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:19:22+05:30",
+      "elapsedMs": 206.0,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-131700-0030",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:17:00+05:30",
+      "elapsedMs": 745.4,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-131511-0031",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-18T13:15:11+05:30",
+      "elapsedMs": 21.2,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261118-131254-0032",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:12:54+05:30",
+      "elapsedMs": 198.5,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-131048-0033",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:10:48+05:30",
+      "elapsedMs": 289.1,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261118-130828-0034",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:08:28+05:30",
+      "elapsedMs": 1997.7,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-124951-0035",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T12:49:51+05:30",
+      "elapsedMs": 1775.5,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-124107-0189",
+      "principal": "growth-agent",
+      "client": "agents",
+      "fingerprint": "SELECT * FROM events.clicks ORDER BY ts",
+      "tables": [
+        {
+          "namespace": "events",
+          "table": "clicks"
+        }
+      ],
+      "status": "timeout",
+      "startedAt": "2026-11-18T12:41:07+05:30",
+      "elapsedMs": 120000,
+      "rows": "0",
+      "filesRead": 1873,
+      "bytesRead": "201863503872"
+    },
+    {
+      "id": "q-20261118-124002-0036",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T12:40:02+05:30",
+      "elapsedMs": 207.9,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-122444-0037",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T12:24:44+05:30",
+      "elapsedMs": 1538.9,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-121201-0038",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T12:12:01+05:30",
+      "elapsedMs": 309.2,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-120114-0039",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T12:01:14+05:30",
+      "elapsedMs": 1483.8,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-115230-0040",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T11:52:30+05:30",
+      "elapsedMs": 171.3,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-113225-0041",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T11:32:25+05:30",
+      "elapsedMs": 380.1,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261118-112106-0042",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T11:21:06+05:30",
+      "elapsedMs": 231.7,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-110304-0043",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T11:03:04+05:30",
+      "elapsedMs": 1033.3,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-104637-0044",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T10:46:37+05:30",
+      "elapsedMs": 278.7,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-102857-0045",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T10:28:57+05:30",
+      "elapsedMs": 1105.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-102007-0046",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T10:20:07+05:30",
+      "elapsedMs": 354.6,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261118-100502-0047",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T10:05:02+05:30",
+      "elapsedMs": 1142.5,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-094358-0048",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T09:43:58+05:30",
+      "elapsedMs": 169.7,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-093349-0049",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T09:33:49+05:30",
+      "elapsedMs": 383.2,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261118-092214-0050",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T09:22:14+05:30",
+      "elapsedMs": 1896.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-091434-0051",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T09:14:34+05:30",
+      "elapsedMs": 509.5,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-085622-0052",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T08:56:22+05:30",
+      "elapsedMs": 935.4,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-083410-0053",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T08:34:10+05:30",
+      "elapsedMs": 1048.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-082029-0054",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T08:20:29+05:30",
+      "elapsedMs": 1510.3,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-075855-0055",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T07:58:55+05:30",
+      "elapsedMs": 159.6,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-073655-0056",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-18T07:36:55+05:30",
+      "elapsedMs": 16.3,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261118-072046-0057",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T07:20:46+05:30",
+      "elapsedMs": 1215.5,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-070446-0058",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T07:04:46+05:30",
+      "elapsedMs": 220.6,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-064302-0059",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T06:43:02+05:30",
+      "elapsedMs": 976.8,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-062320-0060",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T06:23:20+05:30",
+      "elapsedMs": 612.3,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-061232-0061",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T06:12:32+05:30",
+      "elapsedMs": 1995.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-055219-0062",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T05:52:19+05:30",
+      "elapsedMs": 290.4,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-054039-0063",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T05:40:39+05:30",
+      "elapsedMs": 1609.7,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-052646-0064",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T05:26:46+05:30",
+      "elapsedMs": 1726.0,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-051716-0065",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T05:17:16+05:30",
+      "elapsedMs": 525.7,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-050829-0066",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T05:08:29+05:30",
+      "elapsedMs": 1103.3,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-045724-0067",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T04:57:24+05:30",
+      "elapsedMs": 1210.3,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-043923-0068",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T04:39:23+05:30",
+      "elapsedMs": 719.0,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-041701-0069",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T04:17:01+05:30",
+      "elapsedMs": 782.4,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-035728-0070",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T03:57:28+05:30",
+      "elapsedMs": 1075.9,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-034509-0071",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T03:45:09+05:30",
+      "elapsedMs": 1301.5,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-032304-0072",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T03:23:04+05:30",
+      "elapsedMs": 582.1,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-030416-0073",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T03:04:16+05:30",
+      "elapsedMs": 1957.8,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-025001-0074",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-18T02:50:01+05:30",
+      "elapsedMs": 17.8,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261118-023902-0075",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T02:39:02+05:30",
+      "elapsedMs": 452.1,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261118-021934-0076",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T02:19:34+05:30",
+      "elapsedMs": 621.8,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261118-020353-0077",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T02:03:53+05:30",
+      "elapsedMs": 1343.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-015036-0078",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-18T01:50:36+05:30",
+      "elapsedMs": 22.0,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261118-013915-0079",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T01:39:15+05:30",
+      "elapsedMs": 285.8,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261118-012013-0080",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T01:20:13+05:30",
+      "elapsedMs": 207.4,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-010446-0081",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T01:04:46+05:30",
+      "elapsedMs": 375.9,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261118-004621-0082",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T00:46:21+05:30",
+      "elapsedMs": 1813.1,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-003717-0083",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-18T00:37:17+05:30",
+      "elapsedMs": 20.7,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261118-001958-0084",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T00:19:58+05:30",
+      "elapsedMs": 240.6,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-000351-0085",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T00:03:51+05:30",
+      "elapsedMs": 1991.6,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-235052-0086",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T23:50:52+05:30",
+      "elapsedMs": 1164.9,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-233232-0087",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T23:32:32+05:30",
+      "elapsedMs": 1237.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-231810-0088",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T23:18:10+05:30",
+      "elapsedMs": 1364.5,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-230046-0089",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T23:00:46+05:30",
+      "elapsedMs": 1851.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-224338-0090",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T22:43:38+05:30",
+      "elapsedMs": 247.0,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261117-223154-0091",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T22:31:54+05:30",
+      "elapsedMs": 1615.0,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-221527-0092",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T22:15:27+05:30",
+      "elapsedMs": 582.7,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261117-220210-0093",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T22:02:10+05:30",
+      "elapsedMs": 309.7,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261117-215027-0094",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-17T21:50:27+05:30",
+      "elapsedMs": 18.5,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261117-213816-0095",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T21:38:16+05:30",
+      "elapsedMs": 1354.4,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-212638-0096",
+      "principal": "#sales-ops",
+      "client": "slack",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
+      "status": "refused",
+      "startedAt": "2026-11-17T21:26:38+05:30",
+      "elapsedMs": 5.8,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261117-211822-0097",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T21:18:22+05:30",
+      "elapsedMs": 1677.6,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-210438-0098",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T21:04:38+05:30",
+      "elapsedMs": 692.2,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261117-205559-0099",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T20:55:59+05:30",
+      "elapsedMs": 1115.9,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-204128-0100",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T20:41:28+05:30",
+      "elapsedMs": 1997.8,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-202037-0101",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-17T20:20:37+05:30",
+      "elapsedMs": 26.8,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261117-200416-0102",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T20:04:16+05:30",
+      "elapsedMs": 822.6,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261117-194359-0103",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T19:43:59+05:30",
+      "elapsedMs": 644.0,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261117-193447-0104",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T19:34:47+05:30",
+      "elapsedMs": 376.4,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261117-191241-0105",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T19:12:41+05:30",
+      "elapsedMs": 429.6,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261117-190038-0106",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T19:00:38+05:30",
+      "elapsedMs": 200.4,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261117-184533-0107",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T18:45:33+05:30",
+      "elapsedMs": 276.5,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261117-183505-0108",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T18:35:05+05:30",
+      "elapsedMs": 310.7,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261117-182415-0109",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T18:24:15+05:30",
+      "elapsedMs": 1288.0,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-181339-0110",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T18:13:39+05:30",
+      "elapsedMs": 326.2,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261117-175706-0111",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T17:57:06+05:30",
+      "elapsedMs": 1913.1,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-173615-0112",
+      "principal": "#sales-ops",
+      "client": "slack",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
+      "status": "refused",
+      "startedAt": "2026-11-17T17:36:15+05:30",
+      "elapsedMs": 5.5,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261117-171532-0113",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T17:15:32+05:30",
+      "elapsedMs": 494.8,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261117-170357-0114",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T17:03:57+05:30",
+      "elapsedMs": 409.2,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261117-165351-0115",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T16:53:51+05:30",
+      "elapsedMs": 958.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-164430-0116",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T16:44:30+05:30",
+      "elapsedMs": 1558.8,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-162404-0117",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-17T16:24:04+05:30",
+      "elapsedMs": 23.2,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261117-160634-0118",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T16:06:34+05:30",
+      "elapsedMs": 889.4,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261117-154458-0119",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-17T15:44:58+05:30",
+      "elapsedMs": 19.1,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261117-152941-0120",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T15:29:41+05:30",
+      "elapsedMs": 1689.5,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-151247-0121",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T15:12:47+05:30",
+      "elapsedMs": 256.6,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261117-145441-0122",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T14:54:41+05:30",
+      "elapsedMs": 299.5,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261117-143621-0123",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T14:36:21+05:30",
+      "elapsedMs": 675.5,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261117-142103-0124",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T14:21:03+05:30",
+      "elapsedMs": 317.6,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261117-141237-0125",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T14:12:37+05:30",
+      "elapsedMs": 474.2,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261117-135557-0126",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T13:55:57+05:30",
+      "elapsedMs": 214.6,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261117-114729-0127",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T11:47:29+05:30",
+      "elapsedMs": 241.5,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261117-101525-0128",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T10:15:25+05:30",
+      "elapsedMs": 1864.4,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-084541-0129",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T08:45:41+05:30",
+      "elapsedMs": 166.3,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261117-054133-0130",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T05:41:33+05:30",
+      "elapsedMs": 1490.1,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261117-021831-0131",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-17T02:18:31+05:30",
+      "elapsedMs": 250.4,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261117-002310-0132",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-17T00:23:10+05:30",
+      "elapsedMs": 19.5,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261116-220230-0133",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-16T22:02:30+05:30",
+      "elapsedMs": 291.3,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261116-201604-0134",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-16T20:16:04+05:30",
+      "elapsedMs": 1241.7,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261116-173349-0135",
+      "principal": "#sales-ops",
+      "client": "slack",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
+      "status": "refused",
+      "startedAt": "2026-11-16T17:33:49+05:30",
+      "elapsedMs": 5.5,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261116-160826-0136",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-16T16:08:26+05:30",
+      "elapsedMs": 317.3,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261116-123035-0137",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-16T12:30:35+05:30",
+      "elapsedMs": 1644.3,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261116-103945-0138",
+      "principal": "#sales-ops",
+      "client": "slack",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
+      "status": "refused",
+      "startedAt": "2026-11-16T10:39:45+05:30",
+      "elapsedMs": 3.3,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261116-084736-0139",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-16T08:47:36+05:30",
+      "elapsedMs": 24.0,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261116-063440-0140",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-16T06:34:40+05:30",
+      "elapsedMs": 376.5,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261116-034714-0141",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-16T03:47:14+05:30",
+      "elapsedMs": 29.7,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261116-021542-0142",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-16T02:15:42+05:30",
+      "elapsedMs": 337.6,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261115-234549-0143",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-15T23:45:49+05:30",
+      "elapsedMs": 837.8,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261115-213919-0144",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-15T21:39:19+05:30",
+      "elapsedMs": 306.0,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261115-200026-0145",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-15T20:00:26+05:30",
+      "elapsedMs": 1963.6,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261115-182541-0146",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
+      "startedAt": "2026-11-15T18:25:41+05:30",
+      "elapsedMs": 25.5,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261115-161543-0147",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-15T16:15:43+05:30",
+      "elapsedMs": 1231.6,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261115-141647-0148",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-15T14:16:47+05:30",
+      "elapsedMs": 1827.3,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261115-110555-0149",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-15T11:05:55+05:30",
+      "elapsedMs": 907.6,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261115-093646-0150",
+      "principal": "#sales-ops",
+      "client": "slack",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
+      "status": "refused",
+      "startedAt": "2026-11-15T09:36:46+05:30",
+      "elapsedMs": 4.3,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261115-073330-0151",
+      "principal": "#sales-ops",
+      "client": "slack",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
+      "status": "refused",
+      "startedAt": "2026-11-15T07:33:30+05:30",
+      "elapsedMs": 4.0,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261115-042511-0152",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-15T04:25:11+05:30",
+      "elapsedMs": 322.9,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261115-023542-0153",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-15T02:35:42+05:30",
+      "elapsedMs": 539.4,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261115-000830-0154",
+      "principal": "#sales-ops",
+      "client": "slack",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
+      "status": "refused",
+      "startedAt": "2026-11-15T00:08:30+05:30",
+      "elapsedMs": 3.8,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261114-220559-0155",
+      "principal": "#sales-ops",
+      "client": "slack",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
+      "status": "refused",
+      "startedAt": "2026-11-14T22:05:59+05:30",
+      "elapsedMs": 3.9,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261114-190119-0156",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-14T19:01:19+05:30",
+      "elapsedMs": 819.0,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261114-170228-0157",
+      "principal": "#sales-ops",
+      "client": "slack",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
+      "status": "refused",
+      "startedAt": "2026-11-14T17:02:28+05:30",
+      "elapsedMs": 4.2,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261114-154449-0158",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-14T15:44:49+05:30",
+      "elapsedMs": 1629.7,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261114-122735-0159",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-14T12:27:35+05:30",
+      "elapsedMs": 920.6,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261114-093513-0160",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-14T09:35:13+05:30",
+      "elapsedMs": 799.3,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261114-075345-0161",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-14T07:53:45+05:30",
+      "elapsedMs": 256.9,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261114-060628-0162",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-14T06:06:28+05:30",
+      "elapsedMs": 639.8,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261114-032128-0163",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-14T03:21:28+05:30",
+      "elapsedMs": 294.5,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261114-004804-0164",
+      "principal": "#sales-ops",
+      "client": "slack",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
+      "status": "refused",
+      "startedAt": "2026-11-14T00:48:04+05:30",
+      "elapsedMs": 4.5,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
+    },
+    {
+      "id": "q-20261113-213240-0165",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-13T21:32:40+05:30",
+      "elapsedMs": 340.6,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261113-183624-0166",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-13T18:36:24+05:30",
+      "elapsedMs": 1500.7,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261113-150420-0167",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-13T15:04:20+05:30",
+      "elapsedMs": 245.1,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261113-124805-0168",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-13T12:48:05+05:30",
+      "elapsedMs": 282.4,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261113-094421-0169",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-13T09:44:21+05:30",
+      "elapsedMs": 370.1,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261113-081024-0170",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-13T08:10:24+05:30",
+      "elapsedMs": 1387.7,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261113-051505-0171",
+      "principal": "analyst",
+      "client": "studio",
+      "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-13T05:15:05+05:30",
+      "elapsedMs": 201.9,
+      "rows": "10",
+      "filesRead": 3,
+      "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261113-013629-0172",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-13T01:36:29+05:30",
+      "elapsedMs": 1203.9,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261112-230706-0173",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-12T23:07:06+05:30",
+      "elapsedMs": 456.8,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261112-200249-0174",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-12T20:02:49+05:30",
+      "elapsedMs": 1272.4,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261112-165411-0175",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-12T16:54:11+05:30",
+      "elapsedMs": 1025.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261112-142016-0176",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-12T14:20:16+05:30",
+      "elapsedMs": 767.6,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261112-114911-0177",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-12T11:49:11+05:30",
+      "elapsedMs": 981.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261112-102554-0178",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-12T10:25:54+05:30",
+      "elapsedMs": 798.1,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261112-085811-0179",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-12T08:58:11+05:30",
+      "elapsedMs": 1193.7,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261112-071526-0180",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-12T07:15:26+05:30",
+      "elapsedMs": 1558.2,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261112-051636-0181",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-12T05:16:36+05:30",
+      "elapsedMs": 1727.0,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261112-014353-0182",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-12T01:43:53+05:30",
+      "elapsedMs": 585.2,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261111-225029-0183",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-11T22:50:29+05:30",
+      "elapsedMs": 383.9,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
+      "id": "q-20261111-203939-0184",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-11T20:39:39+05:30",
+      "elapsedMs": 670.0,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
+    },
+    {
+      "id": "q-20261111-184308-0185",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-11T18:43:08+05:30",
+      "elapsedMs": 1716.4,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261111-164422-0186",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-11T16:44:22+05:30",
+      "elapsedMs": 1721.9,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261111-145447-0187",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-11T14:54:47+05:30",
+      "elapsedMs": 714.4,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
     }
   ],
-  "nextCursor": null
+  "nextCursor": null,
+  "ownOnly": false,
+  "principals": [
+    "#sales-ops",
+    "analyst",
+    "bi-reader",
+    "growth-agent",
+    "ops-dashboard",
+    "support-copilot"
+  ],
+  "tables": [
+    "events.clicks",
+    "finance.ledger",
+    "inventory.stock",
+    "sales.orders",
+    "support.tickets"
+  ]
 }

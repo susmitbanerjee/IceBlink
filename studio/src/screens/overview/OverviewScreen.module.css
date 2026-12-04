@@ -1,0 +1,21 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding: 0 var(--space-32) var(--space-40);
+  container-type: inline-size;
+}
+
+/* Activity beside the fresh tables, as the board lays them out; stacked when narrow. */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-20);
+}
+
+@container (max-width: 60rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,32 @@
+.svg {
+  display: block;
+  inline-size: 100%;
+  block-size: calc(var(--space-40) + var(--space-4));
+}
+
+.accent {
+  --spark: var(--color-accent);
+}
+
+.violet {
+  --spark: var(--color-violet);
+}
+
+.ok {
+  --spark: var(--color-ok);
+}
+
+.warn {
+  --spark: var(--color-warn);
+}
+
+.line {
+  fill: none;
+  stroke: var(--spark);
+  stroke-width: 1.8;
+}
+
+.area {
+  fill: var(--spark);
+  fill-opacity: 0.08;
+}

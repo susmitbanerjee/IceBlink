@@ -1,0 +1,137 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+/* The full receipt stacks in a narrow panel and puts files beside details once there is room. */
+.container {
+  container-type: inline-size;
+}
+
+@container (min-width: 40rem) {
+  .full {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .full .files {
+    grid-row: span 2;
+    border-inline-end: var(--border-width) solid var(--color-line);
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  min-inline-size: 0;
+  padding: var(--space-16) var(--space-18);
+  border-block-end: var(--border-width) solid var(--color-line);
+}
+
+.headline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.title {
+  font-size: var(--font-size-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.figure {
+  font-size: calc(var(--font-size-card-title) * 1.5);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-card-title);
+}
+
+.meta {
+  color: var(--color-fg-3);
+  font-size: var(--font-size-secondary);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-data);
+}
+
+.query {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.bar {
+  display: flex;
+  block-size: var(--space-8);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-hover);
+}
+
+.planning {
+  background: var(--color-violet);
+}
+
+.metadata {
+  background: var(--color-dot-ok);
+}
+
+.scan {
+  background: var(--color-accent);
+}
+
+.execution {
+  background: var(--color-accent-3);
+}
+
+.phases {
+  display: grid;
+  grid-template-columns: var(--space-10) 1fr auto;
+  gap: var(--space-6) var(--space-10);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-secondary);
+}
+
+.phases li {
+  display: contents;
+}
+
+.key {
+  inline-size: var(--space-8);
+  block-size: var(--space-8);
+  border-radius: var(--radius-dot);
+}
+
+.phase {
+  color: var(--color-fg-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-12) var(--space-18);
+}
+
+.full .actions {
+  grid-column: 1 / -1;
+}
+
+.status {
+  color: var(--color-fg-3);
+  font-size: var(--font-size-secondary);
+}

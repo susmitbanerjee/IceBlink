@@ -8,10 +8,10 @@
     "id": "8841",
     "sequenceNumber": "8841",
     "parentId": "8840",
-    "committedAt": "2026-11-18T14:00:12+05:30",
+    "committedAt": "2026-11-18T13:58:44+05:30",
     "operation": "append",
     "committedBy": "spark-etl",
-    "addedRows": "217174",
+    "addedRows": "202236",
     "removedRows": "0",
     "addedFiles": 10,
     "removedFiles": 0

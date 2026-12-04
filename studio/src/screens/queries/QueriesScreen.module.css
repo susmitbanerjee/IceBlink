@@ -1,0 +1,39 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: 0 var(--space-32) var(--space-40);
+  container-type: inline-size;
+}
+
+.own {
+  margin: calc(-1 * var(--space-4)) 0 0;
+  color: var(--color-fg-3);
+  font-size: var(--font-size-secondary);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-20);
+}
+
+/* With a query open, the list and its detail sit side by side, as the board has them. */
+@container (min-width: 60rem) {
+  .open {
+    grid-template-columns: minmax(0, 5fr) minmax(22rem, 3fr);
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-inline-size: 0;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+}

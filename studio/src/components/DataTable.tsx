@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { classNames } from "./classNames";
 import styles from "./DataTable.module.css";
 import { type DataRow, type SortOrder, sortRows } from "./dataTableSort";
@@ -15,6 +15,8 @@ export interface DataColumn {
   readonly mono?: boolean;
   /** A CSS width, such as "140px". */
   readonly width?: string;
+  /** Draws the cell from its row, such as a tag or a `stretchedLink`; the value still sorts. */
+  readonly render?: (row: DataRow) => ReactNode;
 }
 
 interface DataTableProps {
@@ -103,7 +105,7 @@ export function DataTable(props: DataTableProps) {
                     <Cell
                       key={column.key}
                       column={column}
-                      value={row[column.key] ?? null}
+                      row={row}
                       selected={selected && index === 0}
                     />
                   ))}
@@ -150,23 +152,27 @@ function HeaderCell(props: {
 
 function Cell(props: {
   readonly column: DataColumn;
-  readonly value: string | null;
+  readonly row: DataRow;
   readonly selected: boolean;
 }) {
-  const { column, value, selected } = props;
-  const mono = column.numeric === true || column.mono === true;
+  const { column, row, selected } = props;
+  const value = row[column.key] ?? null;
+  const plain = column.render === undefined;
   const className = classNames(
-    mono && styles.mono,
+    (column.numeric === true || column.mono === true) && styles.mono,
     column.numeric === true && styles.end,
-    value === null && styles.null,
+    value === null && plain && styles.null,
   );
   return (
-    <td className={className} title={value ?? undefined}>
+    <td className={className} title={plain ? (value ?? undefined) : undefined}>
       {selected ? <VisuallyHidden>Selected: </VisuallyHidden> : null}
-      {value ?? "null"}
+      {column.render === undefined ? (value ?? "null") : column.render(row)}
     </td>
   );
 }
+
+/** For a link in a cell: it covers its whole row, so a click anywhere on the row follows it. */
+export const stretchedLink = styles.stretched;
 
 function Spacer({ height, columns }: { readonly height: number; readonly columns: number }) {
   if (height <= 0) return null;

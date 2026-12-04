@@ -8,6 +8,7 @@ import styles from "./Gallery.module.css";
 import { LayoutSection } from "./LayoutSection";
 import { ShellSection } from "./ShellSection";
 import { StatusSection } from "./StatusSection";
+import { VizSection } from "./VizSection";
 
 /**
  * The Whiteout component gallery at /studio/dev/gallery: every component in each of its states,
@@ -37,6 +38,7 @@ export function Gallery() {
       <LayoutSection />
       <DataSection />
       <ShellSection />
+      <VizSection />
     </div>
   );
 }

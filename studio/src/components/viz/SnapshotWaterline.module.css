@@ -1,0 +1,54 @@
+.chart {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+}
+
+.chart:focus-visible {
+  outline-offset: var(--space-4);
+}
+
+.water {
+  fill: var(--color-accent);
+}
+
+.band {
+  fill: var(--color-accent-0);
+}
+
+.tick {
+  fill: var(--color-fg-4);
+}
+
+.active {
+  fill: var(--color-ink);
+}
+
+.rewrite {
+  fill: var(--color-violet);
+}
+
+.pin {
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.chip {
+  fill: var(--color-ink);
+}
+
+.chipText {
+  fill: var(--color-on-ink);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-kbd);
+  font-weight: var(--font-weight-semibold);
+}
+
+.axis {
+  fill: var(--color-fg-3);
+  font-size: var(--font-size-kbd);
+}

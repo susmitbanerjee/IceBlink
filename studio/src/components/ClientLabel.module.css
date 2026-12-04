@@ -1,0 +1,30 @@
+.client {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-inline-size: 0;
+}
+
+.swatch {
+  flex: none;
+  inline-size: var(--size-dot);
+  block-size: var(--size-dot);
+  border-radius: var(--radius-dot);
+  background: var(--color-fg-4);
+}
+
+.psql {
+  background: var(--color-chart-psql);
+}
+
+.bi {
+  background: var(--color-chart-bi);
+}
+
+.agents {
+  background: var(--color-chart-agents);
+}
+
+.slack {
+  background: var(--color-chart-slack);
+}

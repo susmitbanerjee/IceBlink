@@ -22,6 +22,7 @@ const names: readonly IconName[] = [
   "close",
   "alert",
   "empty",
+  "copy",
 ];
 
 describe("Icon", () => {

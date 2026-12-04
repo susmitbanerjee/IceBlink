@@ -103,21 +103,66 @@ export type QuerySummary = { id: string, principal: string, client: ClientKind,
 /**
  * The statement's fingerprint: literals replaced, so it never shows row data.
  */
-fingerprint: string, status: QueryStatus, startedAt: Timestamp, elapsedMs: number, rows: Int64, filesRead: SafeInt, bytesRead: Uint64, };
+fingerprint: string,
+/**
+ * The tables it read, or tried to: a refused query names the tables it asked for.
+ */
+tables: Array<TableRef>, status: QueryStatus, startedAt: Timestamp, elapsedMs: number, rows: Int64, filesRead: SafeInt, bytesRead: Uint64, };
 
 /**
  * What a query read from one table: the snapshot, and which of its files.
  */
-export type TableRead = { namespace: string, table: string, snapshotId: Int64, filesRead: SafeInt, filesTotal: SafeInt, bytesRead: Uint64,
+export type TableRead = { namespace: string, table: string, snapshotId: Int64,
+/**
+ * When the snapshot was committed.
+ */
+committedAt: Timestamp,
+/**
+ * The engine that committed it, such as `spark-etl`, when the snapshot summary says.
+ */
+committedBy: string | null, filesRead: SafeInt, filesTotal: SafeInt, bytesRead: Uint64,
 /**
  * Positions in the table's `/files` arrays of the files read, for the file map.
  */
 fileIndexes: Array<number>, };
 
 /**
+ * Where a query's time went, in milliseconds. The parts add up to the receipt's `elapsedMs`.
+ */
+export type Timing = {
+/**
+ * Parsing, policy and planning the scan.
+ */
+planningMs: number,
+/**
+ * Reading manifest lists and manifests.
+ */
+metadataMs: number,
+/**
+ * Reading data files from storage or cache.
+ */
+scanMs: number,
+/**
+ * Joins, aggregates and sending rows.
+ */
+executionMs: number, };
+
+/**
  * A query's receipt: every snapshot, file and byte it read, and the policy that applied.
  */
-export type Receipt = { tables: Array<TableRead>, bytesRead: Uint64, elapsedMs: number,
+export type Receipt = { tables: Array<TableRead>,
+/**
+ * Bytes read from object storage.
+ */
+bytesRead: Uint64,
+/**
+ * Bytes served from Iceblink's cache instead.
+ */
+bytesFromCache: Uint64,
+/**
+ * Rows the query returned.
+ */
+rows: Int64, elapsedMs: number, timing: Timing,
 /**
  * The policy rules that shaped the answer, in words, such as a row filter.
  */
@@ -172,21 +217,38 @@ export type OverviewMetrics = { queries: Int64,
 /**
  * Change against the window before, in percent; null when there is nothing to compare.
  */
-queriesChangePercent: number | null, p50Ms: number, p95Ms: number, freshnessLagSeconds: number, tablesCurrent: number, tablesTotal: number, bytesRead: Uint64,
+queriesChangePercent: number | null,
+/**
+ * Queries a minute, averaged over the window.
+ */
+queriesPerMinute: number, p50Ms: number, p95Ms: number, freshnessLagSeconds: number, tablesCurrent: number, tablesTotal: number, bytesRead: Uint64,
 /**
  * Always zero: Iceblink never copies data. Shown because it is the point.
  */
-bytesCopied: Uint64, };
+bytesCopied: Uint64,
+/**
+ * Table metadata lookups answered from memory, in percent; null before the first lookup.
+ * Iceblink keeps metadata in memory only until the disk cache arrives in v0.3.
+ */
+metadataCacheHitPercent: number | null, };
 
 /**
  * How far a table's current snapshot is behind its latest commit.
  */
-export type TableFreshness = { namespace: string, table: string, snapshotId: Int64, lagSeconds: number, };
+export type TableFreshness = { namespace: string, table: string, snapshotId: Int64,
+/**
+ * When the current snapshot was committed.
+ */
+committedAt: Timestamp, lagSeconds: number, };
 
 /**
  * Queries started in one bucket of the window, by client.
  */
-export type ClientActivity = { start: Timestamp, psql: number, bi: number, agents: number, slack: number, };
+export type ClientActivity = { start: Timestamp, psql: number, bi: number, agents: number, slack: number,
+/**
+ * The 95th-percentile query time in the bucket, for the latency sparkline; null when empty.
+ */
+p95Ms: number | null, };
 
 /**
  * GET /catalog: every namespace and table the caller may see.
@@ -307,39 +369,85 @@ sampleRows: SafeInt, columns: Array<ColumnProfile>, };
 export type PreviewResponse = { snapshotId: Int64, columns: Array<ResultColumn>, rows: Array<Array<Cell>>, receipt: Receipt, };
 
 /**
+ * How far back GET /queries looks.
+ */
+export type QueryRange = "15m" | "1h" | "24h" | "7d";
+
+/**
  * The query string of GET /queries. Every filter is optional.
  */
-export type QueryFilters = { status: QueryStatus | null, client: ClientKind | null, principal: string | null,
+export type QueryFilters = {
+/**
+ * How far back to look; without it, every query Iceblink still keeps.
+ */
+range: QueryRange | null, status: QueryStatus | null, client: ClientKind | null, principal: string | null,
 /**
  * `namespace.table`.
  */
 table: string | null,
+/**
+ * Only queries that ran at least this many milliseconds.
+ */
+minMs: number | null,
+/**
+ * Text the fingerprint or the principal contains, ignoring case. Fingerprints name their
+ * tables, so this finds tables too.
+ */
+search: string | null,
 /**
  * From the previous page's `nextCursor`.
  */
 cursor: string | null, };
 
 /**
- * GET /queries: newest first, a page at a time.
+ * GET /queries: newest first, 50 at a time.
  */
 export type QueryList = { queries: Array<QuerySummary>,
 /**
  * Null on the last page.
  */
-nextCursor: string | null, };
+nextCursor: string | null,
+/**
+ * True for a caller who isn't an admin: the list holds only their own queries.
+ */
+ownOnly: boolean,
+/**
+ * Every principal with a query in the range, whatever the other filters, for the principal
+ * filter's choices.
+ */
+principals: Array<string>,
+/**
+ * Every table read in the range as `namespace.table`, whatever the other filters, for the
+ * table filter's choices.
+ */
+tables: Array<string>, };
 
 /**
- * GET /queries/{id}: one query and its receipt.
+ * GET /queries/{id}: one query, its SQL and its receipt. Someone else's query is 404 for a
+ * caller who isn't an admin, so IDs can't be probed.
  */
 export type QueryDetail = { query: QuerySummary,
 /**
  * The SQL as the caller sent it. Only its author and admins see it.
  */
-sql: string, receipt: Receipt,
+sql: string,
 /**
- * What went wrong, for a failed, refused or timed-out query.
+ * The client's `application_name`, such as `Metabase`, when it sent one.
  */
-error: string | null, };
+applicationName: string | null, receipt: Receipt,
+/**
+ * Why it didn't finish, for a failed, refused, cancelled or timed-out query.
+ */
+error: QueryError | null, };
+
+/**
+ * Why a query didn't finish, as its client was told.
+ */
+export type QueryError = {
+/**
+ * Such as `57014` for a statement timeout.
+ */
+sqlstate: string, message: string, };
 
 /**
  * POST /sql.

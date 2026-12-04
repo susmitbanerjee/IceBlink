@@ -55,7 +55,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     // Tests answer the API from src/fixtures (src/api/createApi.ts).
-    env: { VITE_API: "fixtures" },
+    // TZ: clock times in tests read as the design's, in IST.
+    env: { VITE_API: "fixtures", TZ: "Asia/Kolkata" },
     include: ["src/**/*.test.{ts,tsx}", "tests/unit/**/*.test.ts"],
     setupFiles: ["./src/test/setup.ts"],
     restoreMocks: true,

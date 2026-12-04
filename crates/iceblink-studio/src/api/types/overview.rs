@@ -61,6 +61,8 @@ pub(crate) struct OverviewMetrics {
     pub(crate) queries: Int64,
     /// Change against the window before, in percent; null when there is nothing to compare.
     pub(crate) queries_change_percent: Option<f64>,
+    /// Queries a minute, averaged over the window.
+    pub(crate) queries_per_minute: f64,
     pub(crate) p50_ms: f64,
     pub(crate) p95_ms: f64,
     pub(crate) freshness_lag_seconds: f64,
@@ -69,6 +71,9 @@ pub(crate) struct OverviewMetrics {
     pub(crate) bytes_read: Uint64,
     /// Always zero: Iceblink never copies data. Shown because it is the point.
     pub(crate) bytes_copied: Uint64,
+    /// Table metadata lookups answered from memory, in percent; null before the first lookup.
+    /// Iceblink keeps metadata in memory only until the disk cache arrives in v0.3.
+    pub(crate) metadata_cache_hit_percent: Option<f64>,
 }
 
 /// How far a table's current snapshot is behind its latest commit.
@@ -79,11 +84,13 @@ pub(crate) struct TableFreshness {
     pub(crate) namespace: String,
     pub(crate) table: String,
     pub(crate) snapshot_id: Int64,
+    /// When the current snapshot was committed.
+    pub(crate) committed_at: Timestamp,
     pub(crate) lag_seconds: f64,
 }
 
 /// Queries started in one bucket of the window, by client.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 #[cfg_attr(test, derive(ts_rs::TS))]
 pub(crate) struct ClientActivity {
@@ -92,4 +99,6 @@ pub(crate) struct ClientActivity {
     pub(crate) bi: u32,
     pub(crate) agents: u32,
     pub(crate) slack: u32,
+    /// The 95th-percentile query time in the bucket, for the latency sparkline; null when empty.
+    pub(crate) p95_ms: Option<f64>,
 }

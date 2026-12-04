@@ -1,0 +1,90 @@
+.chart {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.svg {
+  display: block;
+}
+
+.psql {
+  fill: var(--color-chart-psql);
+  background: var(--color-chart-psql);
+}
+
+.bi {
+  fill: var(--color-chart-bi);
+  background: var(--color-chart-bi);
+}
+
+.agents {
+  fill: var(--color-chart-agents);
+  background: var(--color-chart-agents);
+}
+
+.slack {
+  fill: var(--color-chart-slack);
+  background: var(--color-chart-slack);
+}
+
+.hovered {
+  opacity: 0.8;
+}
+
+.grid {
+  stroke: var(--color-line);
+  stroke-dasharray: 3 4;
+}
+
+.base {
+  stroke: var(--color-line);
+}
+
+.axis {
+  fill: var(--color-fg-3);
+  font-size: var(--font-size-kbd);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  block-size: var(--size-control-small);
+  padding: 0 var(--space-8);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-fg-3);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-secondary);
+  cursor: pointer;
+  text-decoration: line-through;
+}
+
+.filter[aria-pressed="true"] {
+  color: var(--color-fg-2);
+  text-decoration: none;
+}
+
+.filter:hover {
+  border-color: var(--color-line);
+}
+
+.swatch {
+  inline-size: var(--space-10);
+  block-size: var(--space-10);
+  border-radius: var(--radius);
+}
+
+.filter[aria-pressed="false"] .swatch {
+  opacity: 0.3;
+}

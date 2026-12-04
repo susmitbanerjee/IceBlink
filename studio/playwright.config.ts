@@ -29,9 +29,27 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"], baseURL: STUDIO_URL, viewport: VIEWPORT },
     },
     {
+      name: "screens",
+      testMatch: /screens\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: STUDIO_URL,
+        viewport: VIEWPORT,
+        timezoneId: "Asia/Kolkata",
+        locale: "en-US",
+      },
+    },
+    {
       name: "gallery",
-      testMatch: /gallery\.spec\.ts/,
-      use: { ...devices["Desktop Chrome"], baseURL: DEV_URL, viewport: VIEWPORT },
+      testMatch: /(gallery|viz)\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: DEV_URL,
+        viewport: VIEWPORT,
+        // The design's story is told in IST; pictures with times must not depend on the machine.
+        timezoneId: "Asia/Kolkata",
+        locale: "en-US",
+      },
     },
   ],
   webServer: [

@@ -1,0 +1,34 @@
+/* Caption and controls share a line while they fit, then wrap; the picture takes the full width. */
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10) var(--space-12);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.summary {
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+  color: var(--color-fg-2);
+  font-size: var(--font-size-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.body {
+  position: relative;
+  flex: 1 1 100%;
+  min-inline-size: 0;
+}
+
+.actions button[aria-pressed="true"] {
+  background: var(--color-hover);
+  color: var(--color-ink);
+}

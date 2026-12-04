@@ -9,45 +9,52 @@
   },
   "window": "24h",
   "metrics": {
-    "queries": "8634",
+    "queries": "5995",
     "queriesChangePercent": 12,
+    "queriesPerMinute": 4.2,
     "p50Ms": 1100,
     "p95Ms": 1900,
     "freshnessLagSeconds": 7,
     "tablesCurrent": 42,
     "tablesTotal": 42,
     "bytesRead": "2576980378",
-    "bytesCopied": "0"
+    "bytesCopied": "0",
+    "metadataCacheHitPercent": 97.8
   },
   "freshTables": [
     {
       "namespace": "sales",
       "table": "orders",
       "snapshotId": "8841",
+      "committedAt": "2026-11-18T13:58:44+05:30",
       "lagSeconds": 7
     },
     {
       "namespace": "events",
       "table": "clicks",
       "snapshotId": "21907",
+      "committedAt": "2026-11-18T14:09:58+05:30",
       "lagSeconds": 4
     },
     {
       "namespace": "support",
       "table": "tickets",
       "snapshotId": "5520",
+      "committedAt": "2026-11-18T14:02:10+05:30",
       "lagSeconds": 6
     },
     {
       "namespace": "finance",
       "table": "ledger",
       "snapshotId": "1307",
+      "committedAt": "2026-11-18T13:30:05+05:30",
       "lagSeconds": 9
     },
     {
       "namespace": "inventory",
       "table": "stock",
       "snapshotId": "402",
+      "committedAt": "2026-11-18T14:06:12+05:30",
       "lagSeconds": 5
     }
   ],
@@ -57,176 +64,224 @@
       "psql": 40,
       "bi": 28,
       "agents": 22,
-      "slack": 10
+      "slack": 10,
+      "p95Ms": 1750
     },
     {
       "start": "2026-11-17T16:00:00+05:30",
       "psql": 40,
       "bi": 28,
       "agents": 22,
-      "slack": 10
+      "slack": 10,
+      "p95Ms": 1843
     },
     {
       "start": "2026-11-17T17:00:00+05:30",
       "psql": 41,
       "bi": 29,
       "agents": 22,
-      "slack": 10
+      "slack": 10,
+      "p95Ms": 2136
     },
     {
       "start": "2026-11-17T18:00:00+05:30",
       "psql": 42,
       "bi": 29,
       "agents": 23,
-      "slack": 11
+      "slack": 11,
+      "p95Ms": 2080
     },
     {
       "start": "2026-11-17T19:00:00+05:30",
       "psql": 40,
       "bi": 28,
       "agents": 22,
-      "slack": 10
+      "slack": 10,
+      "p95Ms": 1151
     },
     {
       "start": "2026-11-17T20:00:00+05:30",
       "psql": 42,
       "bi": 29,
       "agents": 23,
-      "slack": 11
+      "slack": 11,
+      "p95Ms": 1034
     },
     {
       "start": "2026-11-17T21:00:00+05:30",
       "psql": 47,
       "bi": 33,
       "agents": 26,
-      "slack": 12
+      "slack": 12,
+      "p95Ms": 1159
     },
     {
       "start": "2026-11-17T22:00:00+05:30",
       "psql": 72,
       "bi": 50,
       "agents": 40,
-      "slack": 18
+      "slack": 18,
+      "p95Ms": 1359
     },
     {
       "start": "2026-11-17T23:00:00+05:30",
       "psql": 101,
       "bi": 71,
       "agents": 55,
-      "slack": 25
+      "slack": 25,
+      "p95Ms": 2321
     },
     {
       "start": "2026-11-18T00:00:00+05:30",
       "psql": 109,
       "bi": 76,
       "agents": 60,
-      "slack": 27
+      "slack": 27,
+      "p95Ms": 2173
     },
     {
       "start": "2026-11-18T01:00:00+05:30",
       "psql": 132,
       "bi": 92,
       "agents": 73,
-      "slack": 33
+      "slack": 33,
+      "p95Ms": 1614
     },
     {
       "start": "2026-11-18T02:00:00+05:30",
       "psql": 115,
       "bi": 81,
       "agents": 63,
-      "slack": 29
+      "slack": 29,
+      "p95Ms": 1512
     },
     {
       "start": "2026-11-18T03:00:00+05:30",
       "psql": 138,
       "bi": 97,
       "agents": 76,
-      "slack": 35
+      "slack": 35,
+      "p95Ms": 796
     },
     {
       "start": "2026-11-18T04:00:00+05:30",
       "psql": 136,
       "bi": 95,
       "agents": 75,
-      "slack": 34
+      "slack": 34,
+      "p95Ms": 1177
     },
     {
       "start": "2026-11-18T05:00:00+05:30",
       "psql": 154,
       "bi": 108,
       "agents": 84,
-      "slack": 38
+      "slack": 38,
+      "p95Ms": 1857
     },
     {
       "start": "2026-11-18T06:00:00+05:30",
       "psql": 157,
       "bi": 110,
       "agents": 86,
-      "slack": 39
+      "slack": 39,
+      "p95Ms": 1733
     },
     {
       "start": "2026-11-18T07:00:00+05:30",
       "psql": 132,
       "bi": 92,
       "agents": 73,
-      "slack": 33
+      "slack": 33,
+      "p95Ms": 2275
     },
     {
       "start": "2026-11-18T08:00:00+05:30",
       "psql": 138,
       "bi": 97,
       "agents": 76,
-      "slack": 35
+      "slack": 35,
+      "p95Ms": 1860
     },
     {
       "start": "2026-11-18T09:00:00+05:30",
       "psql": 136,
       "bi": 95,
       "agents": 75,
-      "slack": 34
+      "slack": 34,
+      "p95Ms": 1125
     },
     {
       "start": "2026-11-18T10:00:00+05:30",
       "psql": 155,
       "bi": 108,
       "agents": 85,
-      "slack": 39
+      "slack": 39,
+      "p95Ms": 1310
     },
     {
       "start": "2026-11-18T11:00:00+05:30",
       "psql": 138,
       "bi": 97,
       "agents": 76,
-      "slack": 35
+      "slack": 35,
+      "p95Ms": 941
     },
     {
       "start": "2026-11-18T12:00:00+05:30",
       "psql": 104,
       "bi": 73,
       "agents": 57,
-      "slack": 26
+      "slack": 26,
+      "p95Ms": 1474
     },
     {
       "start": "2026-11-18T13:00:00+05:30",
       "psql": 110,
       "bi": 77,
       "agents": 61,
-      "slack": 28
+      "slack": 28,
+      "p95Ms": 2304
     },
     {
       "start": "2026-11-18T14:00:00+05:30",
       "psql": 78,
       "bi": 55,
       "agents": 43,
-      "slack": 20
+      "slack": 20,
+      "p95Ms": 1978
     }
   ],
   "recentQueries": [
+    {
+      "id": "q-20261118-140944-0001",
+      "principal": "bi-reader",
+      "client": "bi",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "running",
+      "startedAt": "2026-11-18T14:09:44+05:30",
+      "elapsedMs": 640,
+      "rows": "0",
+      "filesRead": 31,
+      "bytesRead": "100663296"
+    },
     {
       "id": "q-20261118-141012-0057",
       "principal": "bi-reader",
       "client": "bi",
       "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
       "status": "ok",
       "startedAt": "2026-11-18T14:09:12+05:30",
       "elapsedMs": 1031.4,
@@ -235,10 +290,34 @@
       "bytesRead": "987918755"
     },
     {
+      "id": "q-20261118-140902-0002",
+      "principal": "support-copilot",
+      "client": "agents",
+      "fingerprint": "SELECT status, count(*) FROM support.tickets WHERE customer_id = $1 GROUP BY status",
+      "tables": [
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T14:09:02+05:30",
+      "elapsedMs": 310,
+      "rows": "4",
+      "filesRead": 2,
+      "bytesRead": "4194304"
+    },
+    {
       "id": "q-20261118-140851-0003",
       "principal": "#sales-ops",
       "client": "slack",
-      "fingerprint": "SELECT sum(amount) FROM finance.ledger WHERE period = $1",
+      "fingerprint": "SELECT vendor, sum(amount) FROM finance.ledger GROUP BY vendor",
+      "tables": [
+        {
+          "namespace": "finance",
+          "table": "ledger"
+        }
+      ],
       "status": "refused",
       "startedAt": "2026-11-18T14:08:51+05:30",
       "elapsedMs": 4.2,
@@ -247,10 +326,34 @@
       "bytesRead": "0"
     },
     {
+      "id": "q-20261118-140805-0003",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T14:08:05+05:30",
+      "elapsedMs": 1110,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
       "id": "q-20261118-140702-0019",
       "principal": "growth-agent",
       "client": "agents",
-      "fingerprint": "SELECT count(*) FROM events.clicks WHERE campaign = $1",
+      "fingerprint": "SELECT * FROM events.clicks ORDER BY ts",
+      "tables": [
+        {
+          "namespace": "events",
+          "table": "clicks"
+        }
+      ],
       "status": "timeout",
       "startedAt": "2026-11-18T14:07:02+05:30",
       "elapsedMs": 120000,
@@ -259,28 +362,80 @@
       "bytesRead": "201863503872"
     },
     {
-      "id": "q-20261118-140530-0011",
+      "id": "q-20261118-140631-0004",
       "principal": "analyst",
       "client": "psql",
-      "fingerprint": "SELECT status, count(*) FROM support.tickets GROUP BY status",
+      "fingerprint": "SELECT region, count(*), sum(amount) FROM sales.orders WHERE created_at >= now() - interval $1 GROUP BY region ORDER BY 3 DESC LIMIT $2",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
       "status": "ok",
+      "startedAt": "2026-11-18T14:06:31+05:30",
+      "elapsedMs": 1950,
+      "rows": "5",
+      "filesRead": 57,
+      "bytesRead": "987918755"
+    },
+    {
+      "id": "q-20261118-140530-0005",
+      "principal": "analyst",
+      "client": "psql",
+      "fingerprint": "SELECT o.region, avg(t.minutes) FROM sales.orders o JOIN support.tickets t ON t.order_id = o.id GROUP BY o.region",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        },
+        {
+          "namespace": "support",
+          "table": "tickets"
+        }
+      ],
+      "status": "failed",
       "startedAt": "2026-11-18T14:05:30+05:30",
-      "elapsedMs": 412.8,
-      "rows": "6",
-      "filesRead": 9,
-      "bytesRead": "73400320"
+      "elapsedMs": 22,
+      "rows": "0",
+      "filesRead": 0,
+      "bytesRead": "0"
     },
     {
       "id": "q-20261118-140144-0008",
       "principal": "analyst",
       "client": "studio",
       "fingerprint": "SELECT * FROM sales.orders ORDER BY created_at DESC LIMIT $1",
+      "tables": [
+        {
+          "namespace": "sales",
+          "table": "orders"
+        }
+      ],
       "status": "ok",
       "startedAt": "2026-11-18T14:01:44+05:30",
       "elapsedMs": 210.3,
       "rows": "10",
       "filesRead": 3,
       "bytesRead": "301989888"
+    },
+    {
+      "id": "q-20261118-135810-0006",
+      "principal": "ops-dashboard",
+      "client": "bi",
+      "fingerprint": "SELECT warehouse, sum(on_hand) FROM inventory.stock GROUP BY warehouse",
+      "tables": [
+        {
+          "namespace": "inventory",
+          "table": "stock"
+        }
+      ],
+      "status": "ok",
+      "startedAt": "2026-11-18T13:58:10+05:30",
+      "elapsedMs": 640,
+      "rows": "12",
+      "filesRead": 4,
+      "bytesRead": "6291456"
     }
   ]
 }

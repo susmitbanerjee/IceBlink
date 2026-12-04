@@ -51,15 +51,17 @@ describe.each(implementations)("%s keeps the Studio API contract", (_, make) => 
     const api = make();
     const day = await api.overview("24h");
     expect(day.instance.name).toBe("acme-prod");
-    expect(day.metrics.queries).toBe("8634");
+    expect(day.metrics.queries).toBe("5995");
     expect(day.metrics.bytesCopied).toBe("0");
     expect(day.activityByClient).toHaveLength(24);
     expect(day.freshTables[0]).toEqual({
       namespace: "sales",
       table: "orders",
       snapshotId: "8841",
+      committedAt: "2026-11-18T13:58:44+05:30",
       lagSeconds: 7,
     });
+    expect([day.metrics.queriesPerMinute, day.recentQueries.length]).toEqual([4.2, 10]);
     expect((await api.overview("1h")).window).toBe("1h");
   });
 
@@ -108,17 +110,42 @@ describe.each(implementations)("%s keeps the Studio API contract", (_, make) => 
 
   it("finds queries by filter and gives a receipt naming the 57 of 1,204 files read", async () => {
     const api = make();
-    const { queries, nextCursor } = await api.queries({ status: "ok" });
+    const { queries, nextCursor } = await api.queries({ range: "1h", status: "ok" });
     expect(queries.length).toBeGreaterThan(0);
     expect(queries.every((query) => query.status === "ok")).toBe(true);
     expect(nextCursor).toBeNull();
     const first = queries[0];
+    expect(first?.tables).toEqual([{ namespace: "sales", table: "orders" }]);
     const detail = await api.query(first?.id ?? "");
+    expect(detail.applicationName).toBe("Metabase");
     const [read] = detail.receipt.tables;
     expect([read?.snapshotId, read?.filesRead, read?.filesTotal, read?.fileIndexes.length]).toEqual(
       ["8841", 57, 1204, 57],
     );
     expect((await rejection(api.query("no-such-query"))).code).toBe("not_found");
+  });
+
+  it("pages queries newest first, 50 at a time, without overlap", async () => {
+    const api = make();
+    const first = await api.queries({ range: "24h" });
+    const second = await api.queries({ range: "24h", cursor: first.nextCursor ?? "" });
+    expect([first.queries.length, second.queries.length]).toEqual([50, 50]);
+    const ids = [...first.queries, ...second.queries].map((query) => query.id);
+    expect(new Set(ids).size).toBe(100);
+    const times = [...first.queries, ...second.queries].map((query) => Date.parse(query.startedAt));
+    expect(times).toEqual([...times].sort((a, b) => b - a));
+    expect(first.principals).toContain("growth-agent");
+    expect(first.tables).toContain("sales.orders");
+  });
+
+  it("filters queries by table, minimum time and text, and says why one failed", async () => {
+    const api = make();
+    const slow = await api.queries({ range: "24h", table: "events.clicks", minMs: 60_000 });
+    expect(slow.queries.map((query) => query.status)).toEqual(["timeout", "timeout"]);
+    const found = await api.queries({ range: "1h", search: "T.MINUTES" });
+    expect(found.queries.every((query) => query.status === "failed")).toBe(true);
+    const failed = await api.query(found.queries[0]?.id ?? "");
+    expect(failed.error).toEqual({ sqlstate: "42703", message: "column t.minutes does not exist" });
   });
 
   it("runs SQL within the row limit, and cancels", async () => {

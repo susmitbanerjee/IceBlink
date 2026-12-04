@@ -1,0 +1,29 @@
+.narrow {
+  max-inline-size: 26rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: var(--space-16);
+}
+
+.headers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-10) var(--space-16);
+  background: var(--color-sub);
+}
+
+.columnName {
+  font-size: var(--font-size-secondary);
+  font-weight: var(--font-weight-semibold);
+}

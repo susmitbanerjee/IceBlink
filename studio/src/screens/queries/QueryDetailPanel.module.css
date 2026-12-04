@@ -1,0 +1,90 @@
+.panel {
+  min-inline-size: 0;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-12);
+  padding: var(--space-14) var(--space-18);
+  border-block-end: var(--border-width) solid var(--color-line);
+}
+
+.heading {
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-card-title);
+}
+
+.title:focus-visible {
+  outline-offset: var(--focus-ring-offset);
+}
+
+.subtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--color-fg-3);
+  font-size: var(--font-size-secondary);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  padding: var(--space-16) var(--space-18);
+}
+
+/* Why it didn't finish, in the tone of its tag: red for errors, amber for a refusal. */
+.note {
+  padding: var(--space-12) var(--space-14);
+  border-radius: var(--radius);
+  background: var(--color-err-bg);
+  border: var(--border-width) solid var(--color-err-line);
+  color: var(--color-err);
+  font-size: var(--font-size-tree);
+}
+
+.warn {
+  background: var(--color-warn-bg);
+  border-color: var(--color-warn-line);
+  color: var(--color-warn);
+}
+
+.message {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.sqlstate {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-data);
+}
+
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.status {
+  color: var(--color-fg-3);
+  font-size: var(--font-size-secondary);
+}

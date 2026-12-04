@@ -1,0 +1,60 @@
+.list {
+  margin: 0;
+  padding: var(--space-4) var(--space-18) var(--space-14);
+  list-style: none;
+  container-type: inline-size;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 76px 104px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-12);
+  min-block-size: var(--size-row);
+  padding: 0 var(--space-2);
+  border-block-end: var(--border-width) solid var(--color-line);
+  color: var(--color-ink);
+  font-size: var(--font-size-body);
+  text-decoration: none;
+}
+
+.row:hover {
+  background: var(--color-sub);
+}
+
+.row:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.time {
+  color: var(--color-fg-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-data);
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.text {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Narrow: the time and tag on one line, the sentence under them. */
+@container (max-width: 30rem) {
+  .row {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: var(--space-4) var(--space-12);
+    padding-block: var(--space-8);
+  }
+
+  .text {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+}

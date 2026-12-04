@@ -1,7 +1,14 @@
 import { ApiError } from "./ApiError";
 import { FixtureApi } from "./FixtureApi";
 import type { StudioApi } from "./StudioApi";
-import type { AccessTest, ErrorDetail, NotebookSave, SignInRequest, SqlRequest } from "./types.gen";
+import type {
+  AccessTest,
+  ErrorDetail,
+  NotebookSave,
+  QueryFilters,
+  SignInRequest,
+  SqlRequest,
+} from "./types.gen";
 
 /** One endpoint: its method, its path under /studio/api/v1 as a pattern, and what it does. */
 /** Bodies are cast to the generated request types: the fake trusts them, as tests send them. */
@@ -12,6 +19,12 @@ type Route = readonly [
 ];
 
 const tableName = (match: string[]) => ({ namespace: match[1] ?? "", table: match[2] ?? "" });
+
+/** GET /queries' query string as iceblink reads it: every value text except the minimum time. */
+function queryFilters(params: URLSearchParams): Partial<QueryFilters> {
+  const { minMs, ...text } = Object.fromEntries(params);
+  return minMs === undefined ? text : { ...text, minMs: Number(minMs) };
+}
 
 const ROUTES: readonly Route[] = [
   ["GET", /^version$/, (api) => api.version()],
@@ -29,7 +42,7 @@ const ROUTES: readonly Route[] = [
   ["GET", /^tables\/([^/]+)\/([^/]+)\/files$/, (api, match) => api.files(tableName(match))],
   ["GET", /^tables\/([^/]+)\/([^/]+)\/columns$/, (api, match) => api.columns(tableName(match))],
   ["GET", /^tables\/([^/]+)\/([^/]+)\/preview$/, (api, match) => api.preview(tableName(match))],
-  ["GET", /^queries$/, (api, _, __, url) => api.queries(Object.fromEntries(url.searchParams))],
+  ["GET", /^queries$/, (api, _, __, url) => api.queries(queryFilters(url.searchParams))],
   ["GET", /^queries\/([^/]+)$/, (api, match) => api.query(match[1] ?? "")],
   ["POST", /^sql$/, (api, _, body) => api.runSql(body as SqlRequest)],
   ["POST", /^sql\/([^/]+)\/cancel$/, (api, match) => api.cancelSql(match[1] ?? "")],

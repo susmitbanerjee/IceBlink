@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { versionFixture } from "../../src/fixtures/version";
+import { serveFixtures } from "./serveFixtures";
 
 /** Each destination, its link text, and its path under /studio/. */
 const destinations = [
@@ -15,7 +16,7 @@ const destinations = [
 /** WCAG 2.2 AA, which Studio must meet (AGENTS.md, Studio rules). */
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-/** Serves the version fixture, and collects console errors such as CSP violations. */
+/** Answers the API from the fixtures, and collects console errors such as CSP violations. */
 async function openStudio(page: Page, path: string): Promise<string[]> {
   const errors: string[] = [];
   page.on("console", (message) => {
@@ -26,7 +27,7 @@ async function openStudio(page: Page, path: string): Promise<string[]> {
   page.on("pageerror", (error) => {
     errors.push(error.message);
   });
-  await page.route("**/studio/api/v1/version", (route) => route.fulfill({ json: versionFixture }));
+  await serveFixtures(page);
   await page.goto(path);
   return errors;
 }

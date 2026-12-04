@@ -1,0 +1,52 @@
+.filter {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+  max-inline-size: 100%;
+  block-size: var(--size-control-small);
+  padding: 0 var(--space-10);
+  border: var(--border-width) solid var(--color-line-2);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--font-size-secondary);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.filter:hover {
+  background: var(--color-hover);
+}
+
+.filter:has(:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* A chosen filter reads as on, the way a selected row does. */
+.set {
+  border-color: var(--color-accent-1);
+  background: var(--color-selected);
+  color: var(--color-accent-7);
+}
+
+.text {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.select {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+}

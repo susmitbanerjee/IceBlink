@@ -1,5 +1,6 @@
 import * as fixture from "../fixtures/fixtures.gen";
 import { ApiError } from "./ApiError";
+import { listQueries, queryDetail } from "./fixtureQueries";
 import { MAX_SQL_ROWS, type StudioApi, type TableName } from "./StudioApi";
 import type { ErrorCode, Notebook, NotebookSave, QueryFilters } from "./types.gen";
 
@@ -90,25 +91,18 @@ export class FixtureApi implements StudioApi {
   preview = (name: TableName) =>
     isSalesOrders(name) ? answer(fixture.salesOrdersPreview) : noTable(name);
 
-  queries = (filters: Partial<QueryFilters>) =>
-    answer({
-      ...fixture.queries,
-      queries: fixture.queries.queries.filter(
-        (query) =>
-          (filters.status == null || query.status === filters.status) &&
-          (filters.client == null || query.client === filters.client) &&
-          (filters.principal == null || query.principal === filters.principal),
-      ),
-    });
+  queries = (filters: Partial<QueryFilters>) => answer(listQueries(filters));
 
-  query = (id: string) =>
-    id === fixture.revenueQuery.query.id
-      ? answer(fixture.revenueQuery)
-      : fail(
+  query = (id: string) => {
+    const detail = queryDetail(id);
+    return detail === undefined
+      ? fail(
           "not_found",
           `There is no query ${id}, or it isn't yours.`,
           "Open it from the query list.",
-        );
+        )
+      : answer(detail);
+  };
 
   runSql = ({ maxRows }: { sql: string; maxRows: number }) => {
     if (maxRows < 1 || maxRows > MAX_SQL_ROWS) {

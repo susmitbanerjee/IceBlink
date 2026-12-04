@@ -20,7 +20,8 @@ export type IconName =
   | "refresh"
   | "close"
   | "alert"
-  | "empty";
+  | "empty"
+  | "copy";
 
 interface IconProps {
   readonly name: IconName;
@@ -115,6 +116,13 @@ function shapes(name: IconName) {
         <>
           <path d="M9 2.5 L16 15 H2 Z" />
           <path d="M9 7.5 V10.5 M9 12.6 V12.8" />
+        </>
+      );
+    case "copy":
+      return (
+        <>
+          <rect x="6" y="6" width="9.5" height="9.5" rx="1.5" />
+          <path d="M3.5 12 V4 C3.5 3.2 4.2 2.5 5 2.5 H12" />
         </>
       );
     case "empty":

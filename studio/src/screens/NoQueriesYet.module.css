@@ -1,0 +1,14 @@
+.command {
+  display: block;
+  margin-block-start: var(--space-10);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius);
+  background: var(--color-sub);
+  border: var(--border-width) solid var(--color-line);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-data);
+  overflow-wrap: anywhere;
+  text-align: start;
+  user-select: all;
+}
